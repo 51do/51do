@@ -174,6 +174,7 @@ select,.reset{font:inherit;font-size:12.5px;font-weight:700;color:var(--ink2);ba
 .board-meta b{color:var(--ink);font-weight:800}
 .savetip{font-size:11.5px;color:var(--ink3);display:inline-flex;align-items:center;gap:6px}
 .savetip i{width:6px;height:6px;border-radius:50%;background:var(--grass);display:inline-block}
+.tips{display:flex;flex-wrap:wrap;gap:4px 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .empty{grid-column:1/-1;text-align:center;padding:44px 16px;color:var(--ink3);font-size:13.5px;
   border:1px dashed var(--line);border-radius:var(--radius);background:#FDFBF7}
@@ -275,8 +276,8 @@ footer b{color:var(--ink2)}
       <span class="chip "><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>부산 금정구 기찰로 51</span>
     </div>
     <div class="hero-stat">
-      <span>오늘 마감 <b>5건</b></span><span>이번 주 <b>9건</b></span>
-      <span>접수 예정 <b>3건</b></span><span>전체 <b>22건</b></span>
+      <span>오늘 마감 <b id="hs-today">2건</b></span><span>이번 주 <b id="hs-week">9건</b></span>
+      <span>접수 예정 <b id="hs-open">3건</b></span><span>전체 <b id="hs-total">19건</b></span>
     </div>
   </div>
   <div class="hero-art">
@@ -551,31 +552,17 @@ footer b{color:var(--ink2)}
     <div class="sec-title"><span class="sec-num">1</span><h2>오늘 마감 · 긴급</h2></div>
     <p class="sec-desc">2026.11.30(월) 안에 손대야 하는 것</p>
   </div>
-  <div class="alert">
+  <div class="alert" id="today-alert">
     <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 18a2 2 0 0 0 4 0"/></svg></span>
     <div>
-      <p><b>오늘 세 개는 시간이 정해져 있습니다.</b> 낙동종합사회복지관 18:00 마감, 송도청년마켓 오늘 밤 23:59 컷오프, 와디즈 광안리 팝업 선착순 마감.</p>
-      <div class="alist"><span>울주 서생면·두동면은 날짜만 적혀 있어 근무시간(보통 18시) 기준으로 봐야 합니다.</span></div>
+      <p><b>오늘 안에 끝나는 건 두 개입니다.</b> 송도청년마켓 오늘 밤 23:59 컷오프, 와디즈 광안리 팝업 선착순 마감(11.30).</p>
+      <div class="alist"><span>낙동종합사회복지관(18:00 마감)·울주 서생면·두동면은 접수가 끝나 목록에서 빠졌습니다. 이제부터도 마감 시각이 지나면 자동으로 사라집니다.</span></div>
     </div>
   </div>
   <div class="dday-grid">
-    <article class="card dd-now" data-id="nakdong" data-type="강사" data-region="부산"
-   data-open="0" data-due="2026-11-30" data-dist="53" data-tag="urgent">
-  <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="dd dd-dday" data-dd="2026-11-30">D-DAY</span></div>
-  <h3 class="card-title">낙동종합사회복지관 <span class="field">미술·공예</span></h3>
-  <p class="card-sub">2027년 상반기 교육문화 프로그램 강사 공개모집</p>
-  <ul class="facts"><li><span class="k">마감</span><span class="v">11.30(월) 18:00</span></li><li><span class="k">거리</span><span class="v">자차 53분 · 29.4km</span></li><li><span class="k">강사료</span><span class="v">내부규정(협의)</span></li><li><span class="k">접수</span><span class="v">방문·우편·이메일</span></li></ul>
-  <p class="note">공고 본문에 모집 분야 없이 지원서식만 첨부 — 공예 수업을 제안할 수 있는지 전화 확인이 필요합니다. 우대: 전문자격증 + 3년 이상 경력.</p>
-  <div class="card-foot">
-    <div class="foot-top"><a class="link" href="https://www.ndswc.or.kr/06/01.php?mode=view&amp;uid=1516" target="_blank" rel="noopener noreferrer">원문 보기<span aria-hidden="true"> ↗</span></a><span class="tel"><a class="tel" href="tel:051-271-0560">051-271-0560</a></span></div>
-    <div class="status" role="group" aria-label="진행 상태">
-      <button type="button" data-set="interest" aria-pressed="false">관심</button>
-      <button type="button" data-set="applied" aria-pressed="false">지원완료</button>
-      <button type="button" data-set="pass" aria-pressed="false">패스</button>
-    </div>
-  </div>
-</article><article class="card dd-now" data-id="songdo" data-type="부스" data-region="부산"
-   data-open="0" data-due="2026-11-30" data-dist="41" data-tag="urgent">
+    <article class="card dd-now" data-id="songdo" data-type="부스" data-region="부산"
+   data-open="0" data-due="2026-11-30" data-deadline="2026-11-30T23:59:00+09:00"
+   data-dist="41" data-tag="urgent">
   <div class="card-top"><span class="tag t-booth">부스·마켓</span><span class="dd dd-dday" data-dd="2026-11-30">D-DAY</span></div>
   <h3 class="card-title">송도청년마켓 <span class="field">핸드메이드 판매·체험</span></h3>
   <p class="card-sub">2026 송도청년마켓 셀러 모집 (주간 컷오프)</p>
@@ -590,7 +577,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card dd-now" data-id="wadiz" data-type="부스" data-region="부산"
-   data-open="0" data-due="2026-11-30" data-dist="22" data-tag="urgent">
+   data-open="0" data-due="2026-11-30" data-deadline="2026-11-30T23:59:00+09:00"
+   data-dist="22" data-tag="urgent">
   <div class="card-top"><span class="tag t-booth">부스·마켓</span><span class="dd dd-dday" data-dd="2026-11-30">D-DAY</span></div>
   <h3 class="card-title">와디즈 부산 광안리 팝업 <span class="field">1×1m 소형 부스</span></h3>
   <p class="card-sub">2026 와디즈 광안리 팝업 (12.11~13) 참가사 모집</p>
@@ -604,57 +592,28 @@ footer b{color:var(--ink2)}
       <button type="button" data-set="pass" aria-pressed="false">패스</button>
     </div>
   </div>
-</article><article class="card dd-now" data-id="seosaeng" data-type="강사" data-region="울산"
-   data-open="0" data-due="2026-11-30" data-dist="38" data-tag="urgent">
-  <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="dd dd-dday" data-dd="2026-11-30">D-DAY</span></div>
-  <h3 class="card-title">울주 서생면 주민자치센터 <span class="field">도자기 · 손뜨개</span></h3>
-  <p class="card-sub">2027년 상반기 주민자치센터 프로그램 강사 모집</p>
-  <ul class="facts"><li><span class="k">마감</span><span class="v">11.30(월) 마감 시각 미기재</span></li><li><span class="k">거리</span><span class="v">자차 38분 · 36.6km</span></li><li><span class="k">강사료</span><span class="v">회당 80,000원(1일 2시간)</span></li><li><span class="k">접수</span><span class="v">서생면 행정복지센터 총무팀 방문만</span></li></ul>
-  <p class="note">12개 강좌 중 공예는 도자기·손뜨개 2자리. 서류 → 면접 12.3(수) 10:00(지원자가 1명이면 면접 생략 가능).</p>
-  <div class="card-foot">
-    <div class="foot-top"><a class="link" href="https://00gangsa.com/recruitments/24712" target="_blank" rel="noopener noreferrer">원문 보기<span aria-hidden="true"> ↗</span></a><span class="tel"><a class="tel" href="tel:052-204-4665">052-204-4665</a></span></div>
-    <div class="status" role="group" aria-label="진행 상태">
-      <button type="button" data-set="interest" aria-pressed="false">관심</button>
-      <button type="button" data-set="applied" aria-pressed="false">지원완료</button>
-      <button type="button" data-set="pass" aria-pressed="false">패스</button>
-    </div>
-  </div>
-</article><article class="card dd-now" data-id="dudong" data-type="강사" data-region="울산"
-   data-open="0" data-due="2026-11-30" data-dist="58" data-tag="urgent">
-  <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="dd dd-dday" data-dd="2026-11-30">D-DAY</span></div>
-  <h3 class="card-title">울주 두동면 주민자치센터 <span class="field">천아트/패브릭</span></h3>
-  <p class="card-sub">2027년 상반기 주민자치센터 프로그램 강사 모집</p>
-  <ul class="facts"><li><span class="k">마감</span><span class="v">11.30(월) 마감 시각 미기재</span></li><li><span class="k">거리</span><span class="v">자차 58분 · 56.6km</span></li><li><span class="k">강사료</span><span class="v">미기재</span></li><li><span class="k">접수</span><span class="v">미기재 — 공고문 확인 필요</span></li></ul>
-  <p class="note">12개 강좌 중 공예는 천아트/패브릭 1자리. 상세 페이지에 접수 방법·강사료가 없어 원문 공고문을 봐야 합니다.</p>
-  <div class="card-foot">
-    <div class="foot-top"><a class="link" href="https://00gangsa.com/recruitments/24423" target="_blank" rel="noopener noreferrer">원문 보기<span aria-hidden="true"> ↗</span></a></div>
-    <div class="status" role="group" aria-label="진행 상태">
-      <button type="button" data-set="interest" aria-pressed="false">관심</button>
-      <button type="button" data-set="applied" aria-pressed="false">지원완료</button>
-      <button type="button" data-set="pass" aria-pressed="false">패스</button>
-    </div>
-  </div>
 </article>
   </div>
-  <div class="week-list">
+  <p class="empty" id="today-empty" hidden>오늘 마감인 공고는 모두 끝났습니다. 아래 이번 주 목록에서 다음 마감을 보세요.</p>
+  <div class="week-list" id="week-list">
     <h3>이번 주 안에 마감 (D-1 ~ D-7)</h3>
-    <div class="wrow"><span class="wd">D-1</span><span class="wt"><b>김해시청소년수련관</b> <span>토탈공예</span></span><span class="wm">12.1(화) · 자차 39분 · 44.3km</span></div><div class="wrow"><span class="wd">D-1</span><span class="wt"><b>김해 덕정초등학교</b> <span>미술공예</span></span><span class="wm">12.1(화) · 자차 44분 · 49.1km</span></div><div class="wrow"><span class="wd">D-1</span><span class="wt"><b>울산 남구 무거동 주민자치센터</b> <span>어린이 목공예</span></span><span class="wm">12.1(화) · 자차 54분 · 42.3km</span></div><div class="wrow"><span class="wd">D-3</span><span class="wt"><b>대한민국민주주의전당</b> <span>공예·미술·업사이클링 체험</span></span><span class="wm">12.3(목) · 자차 68분 · 64.9km</span></div><div class="wrow"><span class="wd">D-3</span><span class="wt"><b>거제 장평동 주민자치센터</b> <span>퀼트&amp;가방</span></span><span class="wm">12.3(목) · 자차 84분 · 82.5km</span></div><div class="wrow"><span class="wd">D-4</span><span class="wt"><b>양산 중앙동 주민자치센터</b> <span>천아트</span></span><span class="wm">12.4(금) · 자차 30분 · 16.5km</span></div><div class="wrow"><span class="wd">D-4</span><span class="wt"><b>김해 회현동 주민자치센터</b> <span>손바느질</span></span><span class="wm">12.4(금) · 자차 37분 · 33.9km</span></div><div class="wrow"><span class="wd">D-7</span><span class="wt"><b>김해 장유3동 주민자치센터</b> <span>클레이/지점토</span></span><span class="wm">12.7(월) · 자차 42분 · 41.7km</span></div><div class="wrow"><span class="wd">D-7</span><span class="wt"><b>울주 남부문화아카데미(남부종합사회복지관)</b> <span>분야 미확인</span></span><span class="wm">12.7(월) · 거리 미확인</span></div>
+    <div class="wrow" data-deadline="2026-12-01T18:00:00+09:00"><span class="wd">D-1</span><span class="wt"><b>김해시청소년수련관</b> <span>토탈공예</span></span><span class="wm">12.1(화) · 자차 39분 · 44.3km</span></div><div class="wrow" data-deadline="2026-12-01T16:00:00+09:00"><span class="wd">D-1</span><span class="wt"><b>김해 덕정초등학교</b> <span>미술공예</span></span><span class="wm">12.1(화) · 자차 44분 · 49.1km</span></div><div class="wrow" data-deadline="2026-12-01T18:00:00+09:00"><span class="wd">D-1</span><span class="wt"><b>울산 남구 무거동 주민자치센터</b> <span>어린이 목공예</span></span><span class="wm">12.1(화) · 자차 54분 · 42.3km</span></div><div class="wrow" data-deadline="2026-12-03T18:00:00+09:00"><span class="wd">D-3</span><span class="wt"><b>대한민국민주주의전당</b> <span>공예·미술·업사이클링 체험</span></span><span class="wm">12.3(목) · 자차 68분 · 64.9km</span></div><div class="wrow" data-deadline="2026-12-03T18:00:00+09:00"><span class="wd">D-3</span><span class="wt"><b>거제 장평동 주민자치센터</b> <span>퀼트&amp;가방</span></span><span class="wm">12.3(목) · 자차 84분 · 82.5km</span></div><div class="wrow" data-deadline="2026-12-04T18:00:00+09:00"><span class="wd">D-4</span><span class="wt"><b>양산 중앙동 주민자치센터</b> <span>천아트</span></span><span class="wm">12.4(금) · 자차 30분 · 16.5km</span></div><div class="wrow" data-deadline="2026-12-04T18:00:00+09:00"><span class="wd">D-4</span><span class="wt"><b>김해 회현동 주민자치센터</b> <span>손바느질</span></span><span class="wm">12.4(금) · 자차 37분 · 33.9km</span></div><div class="wrow" data-deadline="2026-12-07T18:00:00+09:00"><span class="wd">D-7</span><span class="wt"><b>김해 장유3동 주민자치센터</b> <span>클레이/지점토</span></span><span class="wm">12.7(월) · 자차 42분 · 41.7km</span></div><div class="wrow" data-deadline="2026-12-07T18:00:00+09:00"><span class="wd">D-7</span><span class="wt"><b>울주 남부문화아카데미(남부종합사회복지관)</b> <span>분야 미확인</span></span><span class="wm">12.7(월) · 거리 미확인</span></div>
   </div>
 </section>
 
 <section id="board">
   <div class="sec-head">
     <div class="sec-title"><span class="sec-num">2</span><h2>공예·체험 모집 보드</h2></div>
-    <p class="sec-desc">강사 모집 15건 · 부스·마켓 6건 · 지원금 1건</p>
+    <p class="sec-desc">강사 모집 <span id="cnt-teacher">12</span>건 · 부스·마켓 <span id="cnt-booth">6</span>건 · 지원금 <span id="cnt-aid">1</span>건</p>
   </div>
 
   <div class="board-bar">
     <div class="tabs" role="tablist" aria-label="공고 분류">
-      <button class="tab" role="tab" aria-selected="true" data-filter="all">전체 <span class="n">22</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-filter="urgent">오늘·이번주 마감 <span class="n">14</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-filter="teacher">강사 모집 <span class="n">15</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-filter="booth">부스·마켓 <span class="n">6</span></button>
-      <button class="tab" role="tab" aria-selected="false" data-filter="plan">접수 예정 <span class="n">3</span></button>
+      <button class="tab" role="tab" aria-selected="true" data-filter="all">전체 <span class="n" id="tc-all">19</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="urgent">오늘·이번주 마감 <span class="n" id="tc-urgent">11</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="teacher">강사 모집 <span class="n" id="tc-teacher">12</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="booth">부스·마켓 <span class="n" id="tc-booth">6</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="plan">접수 예정 <span class="n" id="tc-plan">3</span></button>
     </div>
     <div class="bar-row">
       <label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="sr">공고 검색</span>
@@ -673,13 +632,17 @@ footer b{color:var(--ink2)}
   </div>
 
   <div class="board-meta">
-    <span><b id="shown">22</b>건 표시 중 · 관심 <b id="c-interest">0</b> · 지원완료 <b id="c-applied">0</b> · 패스 <b id="c-pass">0</b></span>
-    <span class="savetip"><i></i>관심·지원완료·패스는 이 기기에 저장됩니다</span>
+    <span><b id="shown">19</b>건 표시 중 · 관심 <b id="c-interest">0</b> · 지원완료 <b id="c-applied">0</b> · 패스 <b id="c-pass">0</b></span>
+    <span class="tips">
+      <span class="savetip"><i></i>관심·지원완료·패스는 이 기기에 저장됩니다</span>
+      <span class="savetip"><i></i>마감 시각이 지난 공고는 자동으로 사라집니다 (시각 미기재는 18시 기준)</span>
+    </span>
   </div>
 
   <div class="grid" id="grid">
     <article class="card" data-id="wadiz" data-type="부스" data-region="부산"
-   data-open="0" data-due="2026-11-30" data-dist="22" data-tag="urgent">
+   data-open="0" data-due="2026-11-30" data-deadline="2026-11-30T23:59:00+09:00"
+   data-dist="22" data-tag="urgent">
   <div class="card-top"><span class="tag t-booth">부스·마켓</span><span class="dd dd-dday" data-dd="2026-11-30">D-DAY</span></div>
   <h3 class="card-title">와디즈 부산 광안리 팝업 <span class="field">1×1m 소형 부스</span></h3>
   <p class="card-sub">2026 와디즈 광안리 팝업 (12.11~13) 참가사 모집</p>
@@ -693,23 +656,9 @@ footer b{color:var(--ink2)}
       <button type="button" data-set="pass" aria-pressed="false">패스</button>
     </div>
   </div>
-</article><article class="card" data-id="seosaeng" data-type="강사" data-region="울산"
-   data-open="0" data-due="2026-11-30" data-dist="38" data-tag="urgent">
-  <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="dd dd-dday" data-dd="2026-11-30">D-DAY</span></div>
-  <h3 class="card-title">울주 서생면 주민자치센터 <span class="field">도자기 · 손뜨개</span></h3>
-  <p class="card-sub">2027년 상반기 주민자치센터 프로그램 강사 모집</p>
-  <ul class="facts"><li><span class="k">마감</span><span class="v">11.30(월) 마감 시각 미기재</span></li><li><span class="k">거리</span><span class="v">자차 38분 · 36.6km</span></li><li><span class="k">강사료</span><span class="v">회당 80,000원(1일 2시간)</span></li><li><span class="k">접수</span><span class="v">서생면 행정복지센터 총무팀 방문만</span></li></ul>
-  <p class="note">12개 강좌 중 공예는 도자기·손뜨개 2자리. 서류 → 면접 12.3(수) 10:00(지원자가 1명이면 면접 생략 가능).</p>
-  <div class="card-foot">
-    <div class="foot-top"><a class="link" href="https://00gangsa.com/recruitments/24712" target="_blank" rel="noopener noreferrer">원문 보기<span aria-hidden="true"> ↗</span></a><span class="tel"><a class="tel" href="tel:052-204-4665">052-204-4665</a></span></div>
-    <div class="status" role="group" aria-label="진행 상태">
-      <button type="button" data-set="interest" aria-pressed="false">관심</button>
-      <button type="button" data-set="applied" aria-pressed="false">지원완료</button>
-      <button type="button" data-set="pass" aria-pressed="false">패스</button>
-    </div>
-  </div>
 </article><article class="card" data-id="songdo" data-type="부스" data-region="부산"
-   data-open="0" data-due="2026-11-30" data-dist="41" data-tag="urgent">
+   data-open="0" data-due="2026-11-30" data-deadline="2026-11-30T23:59:00+09:00"
+   data-dist="41" data-tag="urgent">
   <div class="card-top"><span class="tag t-booth">부스·마켓</span><span class="dd dd-dday" data-dd="2026-11-30">D-DAY</span></div>
   <h3 class="card-title">송도청년마켓 <span class="field">핸드메이드 판매·체험</span></h3>
   <p class="card-sub">2026 송도청년마켓 셀러 모집 (주간 컷오프)</p>
@@ -723,38 +672,9 @@ footer b{color:var(--ink2)}
       <button type="button" data-set="pass" aria-pressed="false">패스</button>
     </div>
   </div>
-</article><article class="card" data-id="nakdong" data-type="강사" data-region="부산"
-   data-open="0" data-due="2026-11-30" data-dist="53" data-tag="urgent">
-  <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="dd dd-dday" data-dd="2026-11-30">D-DAY</span></div>
-  <h3 class="card-title">낙동종합사회복지관 <span class="field">미술·공예</span></h3>
-  <p class="card-sub">2027년 상반기 교육문화 프로그램 강사 공개모집</p>
-  <ul class="facts"><li><span class="k">마감</span><span class="v">11.30(월) 18:00</span></li><li><span class="k">거리</span><span class="v">자차 53분 · 29.4km</span></li><li><span class="k">강사료</span><span class="v">내부규정(협의)</span></li><li><span class="k">접수</span><span class="v">방문·우편·이메일</span></li></ul>
-  <p class="note">공고 본문에 모집 분야 없이 지원서식만 첨부 — 공예 수업을 제안할 수 있는지 전화 확인이 필요합니다. 우대: 전문자격증 + 3년 이상 경력.</p>
-  <div class="card-foot">
-    <div class="foot-top"><a class="link" href="https://www.ndswc.or.kr/06/01.php?mode=view&amp;uid=1516" target="_blank" rel="noopener noreferrer">원문 보기<span aria-hidden="true"> ↗</span></a><span class="tel"><a class="tel" href="tel:051-271-0560">051-271-0560</a></span></div>
-    <div class="status" role="group" aria-label="진행 상태">
-      <button type="button" data-set="interest" aria-pressed="false">관심</button>
-      <button type="button" data-set="applied" aria-pressed="false">지원완료</button>
-      <button type="button" data-set="pass" aria-pressed="false">패스</button>
-    </div>
-  </div>
-</article><article class="card" data-id="dudong" data-type="강사" data-region="울산"
-   data-open="0" data-due="2026-11-30" data-dist="58" data-tag="urgent">
-  <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="dd dd-dday" data-dd="2026-11-30">D-DAY</span></div>
-  <h3 class="card-title">울주 두동면 주민자치센터 <span class="field">천아트/패브릭</span></h3>
-  <p class="card-sub">2027년 상반기 주민자치센터 프로그램 강사 모집</p>
-  <ul class="facts"><li><span class="k">마감</span><span class="v">11.30(월) 마감 시각 미기재</span></li><li><span class="k">거리</span><span class="v">자차 58분 · 56.6km</span></li><li><span class="k">강사료</span><span class="v">미기재</span></li><li><span class="k">접수</span><span class="v">미기재 — 공고문 확인 필요</span></li></ul>
-  <p class="note">12개 강좌 중 공예는 천아트/패브릭 1자리. 상세 페이지에 접수 방법·강사료가 없어 원문 공고문을 봐야 합니다.</p>
-  <div class="card-foot">
-    <div class="foot-top"><a class="link" href="https://00gangsa.com/recruitments/24423" target="_blank" rel="noopener noreferrer">원문 보기<span aria-hidden="true"> ↗</span></a></div>
-    <div class="status" role="group" aria-label="진행 상태">
-      <button type="button" data-set="interest" aria-pressed="false">관심</button>
-      <button type="button" data-set="applied" aria-pressed="false">지원완료</button>
-      <button type="button" data-set="pass" aria-pressed="false">패스</button>
-    </div>
-  </div>
 </article><article class="card" data-id="gimhae-youth" data-type="강사" data-region="김해"
-   data-open="0" data-due="2026-12-01" data-dist="39" data-tag="week">
+   data-open="0" data-due="2026-12-01" data-deadline="2026-12-01T18:00:00+09:00"
+   data-dist="39" data-tag="week">
   <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="dd dd-soon" data-dd="2026-12-01">D-1</span></div>
   <h3 class="card-title">김해시청소년수련관 <span class="field">토탈공예</span></h3>
   <p class="card-sub">2027년 1차 외래강사 모집</p>
@@ -769,7 +689,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="deokjeong" data-type="강사" data-region="김해"
-   data-open="0" data-due="2026-12-01" data-dist="44" data-tag="week">
+   data-open="0" data-due="2026-12-01" data-deadline="2026-12-01T16:00:00+09:00"
+   data-dist="44" data-tag="week">
   <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="dd dd-soon" data-dd="2026-12-01">D-1</span></div>
   <h3 class="card-title">김해 덕정초등학교 <span class="field">미술공예</span></h3>
   <p class="card-sub">겨울방학 돌봄교실 특기·적성 외부강사</p>
@@ -784,7 +705,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="mugeo" data-type="강사" data-region="울산"
-   data-open="0" data-due="2026-12-01" data-dist="54" data-tag="week">
+   data-open="0" data-due="2026-12-01" data-deadline="2026-12-01T18:00:00+09:00"
+   data-dist="54" data-tag="week">
   <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="dd dd-soon" data-dd="2026-12-01">D-1</span></div>
   <h3 class="card-title">울산 남구 무거동 주민자치센터 <span class="field">어린이 목공예</span></h3>
   <p class="card-sub">어린이 목공예 교실 특강 강사 모집</p>
@@ -799,7 +721,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="democracy" data-type="강사" data-region="창원"
-   data-open="0" data-due="2026-12-03" data-dist="68" data-tag="week">
+   data-open="0" data-due="2026-12-03" data-deadline="2026-12-03T18:00:00+09:00"
+   data-dist="68" data-tag="week">
   <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="dd dd-soon" data-dd="2026-12-03">D-3</span></div>
   <h3 class="card-title">대한민국민주주의전당<span class="star" title="결이 가장 잘 맞는 자리">★</span> <span class="field">공예·미술·업사이클링 체험</span></h3>
   <p class="card-sub">2027년 상반기 체험 교육 프로그램 강사 모집</p>
@@ -814,7 +737,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="jangpyeong" data-type="강사" data-region="거제"
-   data-open="0" data-due="2026-12-03" data-dist="84" data-tag="week">
+   data-open="0" data-due="2026-12-03" data-deadline="2026-12-03T18:00:00+09:00"
+   data-dist="84" data-tag="week">
   <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="dd dd-soon" data-dd="2026-12-03">D-3</span></div>
   <h3 class="card-title">거제 장평동 주민자치센터 <span class="field">퀼트&amp;가방</span></h3>
   <p class="card-sub">2027년 주민자치센터 프로그램 강사 모집</p>
@@ -829,7 +753,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="jungang" data-type="강사" data-region="양산"
-   data-open="0" data-due="2026-12-04" data-dist="30" data-tag="week">
+   data-open="0" data-due="2026-12-04" data-deadline="2026-12-04T18:00:00+09:00"
+   data-dist="30" data-tag="week">
   <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="dd dd-later" data-dd="2026-12-04">D-4</span></div>
   <h3 class="card-title">양산 중앙동 주민자치센터 <span class="field">천아트</span></h3>
   <p class="card-sub">2027년 주민자치센터 프로그램 강사 모집</p>
@@ -844,7 +769,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="hoehyeon" data-type="강사" data-region="김해"
-   data-open="0" data-due="2026-12-04" data-dist="37" data-tag="week">
+   data-open="0" data-due="2026-12-04" data-deadline="2026-12-04T18:00:00+09:00"
+   data-dist="37" data-tag="week">
   <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="tag t-new">신규</span><span class="dd dd-later" data-dd="2026-12-04">D-4</span></div>
   <h3 class="card-title">김해 회현동 주민자치센터 <span class="field">손바느질</span></h3>
   <p class="card-sub">2027년 주민자치센터 교양강좌 강사 모집</p>
@@ -859,7 +785,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="jangyu3" data-type="강사" data-region="김해"
-   data-open="0" data-due="2026-12-07" data-dist="42" data-tag="week">
+   data-open="0" data-due="2026-12-07" data-deadline="2026-12-07T18:00:00+09:00"
+   data-dist="42" data-tag="week">
   <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="dd dd-later" data-dd="2026-12-07">D-7</span></div>
   <h3 class="card-title">김해 장유3동 주민자치센터 <span class="field">클레이/지점토</span></h3>
   <p class="card-sub">2027년 교양강좌 강사 모집(수정본)</p>
@@ -874,7 +801,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="namu" data-type="강사" data-region="울산"
-   data-open="1" data-due="2026-12-07" data-dist="9999" data-tag="">
+   data-open="1" data-due="2026-12-07" data-deadline="2026-12-07T18:00:00+09:00"
+   data-dist="9999" data-tag="">
   <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="tag t-plan">접수 예정</span><span class="dd dd-later" data-dd="2026-12-07">D-7</span></div>
   <h3 class="card-title">울주 남부문화아카데미(남부종합사회복지관) <span class="field">분야 미확인</span></h3>
   <p class="card-sub">2027년 1학기 교육강사 모집</p>
@@ -889,7 +817,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="handmade" data-type="부스" data-region="부산"
-   data-open="0" data-due="2026-12-11" data-dist="21" data-tag="">
+   data-open="0" data-due="2026-12-11" data-deadline="2026-12-11T00:00:00+09:00"
+   data-dist="21" data-tag="">
   <div class="card-top"><span class="tag t-booth">부스·마켓</span><span class="dd dd-later" data-dd="2026-12-11">D-11</span></div>
   <h3 class="card-title">2026 부산핸드메이드페어 윈터 <span class="field">체험/클래스 부스 4×3m</span></h3>
   <p class="card-sub">벡스코 핸드메이드페어 체험부스 참가 모집</p>
@@ -904,7 +833,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="mulgeum" data-type="강사" data-region="양산"
-   data-open="1" data-due="2026-12-11" data-dist="30" data-tag="">
+   data-open="1" data-due="2026-12-11" data-deadline="2026-12-11T17:00:00+09:00"
+   data-dist="30" data-tag="">
   <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="tag t-plan">접수 예정</span><span class="tag t-new">신규</span><span class="dd dd-later" data-dd="2026-12-11">D-11</span></div>
   <h3 class="card-title">양산 물금읍 주민자치센터 <span class="field">천아트</span></h3>
   <p class="card-sub">2027년 주민자치센터 프로그램 강사 모집 (공고 제2026-109호)</p>
@@ -919,7 +849,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="ungchon" data-type="강사" data-region="울산"
-   data-open="0" data-due="2026-12-11" data-dist="47" data-tag="">
+   data-open="0" data-due="2026-12-11" data-deadline="2026-12-11T17:00:00+09:00"
+   data-dist="47" data-tag="">
   <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="tag t-new">신규</span><span class="dd dd-later" data-dd="2026-12-11">D-11</span></div>
   <h3 class="card-title">울주 웅촌문화복지센터 <span class="field">천아트</span></h3>
   <p class="card-sub">2027년 상반기 프로그램 강사 모집</p>
@@ -934,7 +865,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="masan" data-type="강사" data-region="창원"
-   data-open="1" data-due="2026-12-11" data-dist="56" data-tag="">
+   data-open="1" data-due="2026-12-11" data-deadline="2026-12-11T18:00:00+09:00"
+   data-dist="56" data-tag="">
   <div class="card-top"><span class="tag t-teacher">강사 모집</span><span class="tag t-plan">접수 예정</span><span class="dd dd-later" data-dd="2026-12-11">D-11</span></div>
   <h3 class="card-title">창원 여성회관마산관 <span class="field">도예 · 천아트 · 퀼트/자수</span></h3>
   <p class="card-sub">2027년 교육프로그램 강사 모집 (창원시 공고 제2026-2353호)</p>
@@ -949,7 +881,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="voucher" data-type="지원금" data-region="부산"
-   data-open="0" data-due="2026-12-15" data-dist="9999" data-tag="">
+   data-open="0" data-due="2026-12-15" data-deadline="2026-12-15T18:00:00+09:00"
+   data-dist="9999" data-tag="">
   <div class="card-top"><span class="tag t-aid">지원금</span><span class="dd dd-later" data-dd="2026-12-15">D-15</span></div>
   <h3 class="card-title">부산 소상공인 에너지바우처 <span class="field">전기·수도·가스비</span></h3>
   <p class="card-sub">2026 부산 소상공인 에너지바우처 신청</p>
@@ -964,7 +897,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="gyeongju-xmas" data-type="부스" data-region="경주"
-   data-open="0" data-due="2026-12-23" data-dist="66" data-tag="">
+   data-open="0" data-due="2026-12-23" data-deadline="2026-12-23T18:00:00+09:00"
+   data-dist="66" data-tag="">
   <div class="card-top"><span class="tag t-booth">부스·마켓</span><span class="dd dd-later" data-dd="2026-12-23">D-23</span></div>
   <h3 class="card-title">2026 경주 크리스마스페어 <span class="field">체험부스(협의)</span></h3>
   <p class="card-sub">HICO 크리스마스페어 참가 모집</p>
@@ -979,7 +913,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="haeundae" data-type="부스" data-region="부산"
-   data-open="0" data-due="" data-dist="32" data-tag="">
+   data-open="0" data-due="" data-deadline=""
+   data-dist="32" data-tag="">
   <div class="card-top"><span class="tag t-booth">부스·마켓</span><span class="dd dd-open" data-dd="">상시</span></div>
   <h3 class="card-title">해운대 상시 마켓 2곳 <span class="field">판매 중심</span></h3>
   <p class="card-sub">미포정거장 플리마켓 · 엘시티몰 마켓이야기</p>
@@ -994,7 +929,8 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </article><article class="card" data-id="bulguk" data-type="부스" data-region="경주"
-   data-open="0" data-due="" data-dist="74" data-tag="">
+   data-open="0" data-due="" data-deadline=""
+   data-dist="74" data-tag="">
   <div class="card-top"><span class="tag t-booth">부스·마켓</span><span class="dd dd-open" data-dd="">상시</span></div>
   <h3 class="card-title">불리단길 흥문화 플리마켓 <span class="field">체험 병행 협의</span></h3>
   <p class="card-sub">경주 불국사 앞 주말 플리마켓</p>
@@ -1088,7 +1024,7 @@ footer b{color:var(--ink2)}
         <li><span class="no">3</span><span><em>부산 일반 공방이 실제로 신청할 수 있는 것.</em> 타지역 소재 한정, 사회적경제기업 한정, 유치원 정교사 자격 요건 같은 건 자격에서 탈락입니다.</span></li>
       </ul>
       <p class="rule-note">새 공고는 게시되는 시점부터 바로 봅니다. 마감 3~5일 전에 몰아 알리지 않습니다.<br>
-      <b>전화로 먼저 확인할 것</b> — '미술공예'처럼 분야가 묶인 자리(덕정초), 모집 분야가 비어 있는 공고(낙동복지관·남부문화아카데미)는 공예 비중을 확인한 뒤 지원합니다.</p>
+      <b>전화로 먼저 확인할 것</b> — '미술공예'처럼 분야가 묶인 자리(덕정초), 모집 분야가 비어 있는 공고(남부문화아카데미)는 공예 비중을 확인한 뒤 지원합니다.</p>
     </div>
     <div class="panel">
       <h3><span class="bar"></span>강사료·재료비 메모</h3>
@@ -1111,6 +1047,7 @@ footer b{color:var(--ink2)}
 <footer>
   <p><b>자료 기준</b> 2026.11.30(월) 05:34~06:1x 조회. 날씨·미세먼지는 Apple Weather·AirKorea(청룡동 측정소, 05:00 관측), 공고는 공공강사(00gangsa)·양산시·경남교육청·각 기관 원문을 대조해 확인했습니다.</p>
   <p><b>거리</b>는 기찰로 51 출발 자차 기준 TMAP 실측값이며 출발 시각에 따라 달라집니다. <b>마감일·강사료·접수 조건은 그때그때 바뀌므로</b> 신청 전에 원문 링크나 기관 번호로 한 번 더 확인하세요.</p>
+  <p><b>마감 자동 정리</b> 2026.11.30 21:30 기준으로 접수가 끝난 공고(낙동종합사회복지관 18:00, 울주 서생면·두동면)는 데이터에서 지웠습니다. 페이지에 남은 공고는 각자의 마감 일시가 지나는 순간 목록·오늘 배너·건수에서 자동으로 빠집니다.</p>
   <p style="margin-top:10px">피클 비서실 · 51도 스튜디오 전용 · v1</p>
 </footer>
 
@@ -1128,10 +1065,13 @@ footer b{color:var(--ink2)}
 
   /* ── D-day 재계산(열어 본 날짜 기준) */
   var today = new Date(); today.setHours(0,0,0,0);
+  function dayStart(){ var d = new Date(); d.setHours(0,0,0,0); return d; }
+  function daysLeft(due){ return due ? Math.round((new Date(due+'T00:00:00') - dayStart())/86400000) : 9999; }
+  function dlMs(el){ var s = el.getAttribute('data-deadline'); if(!s) return null; var t = Date.parse(s); return isNaN(t) ? null : t; }
+  function isPast(el){ var t = dlMs(el); return t !== null && Date.now() >= t; }
   function ddText(due){
     if(!due) return ['상시','open'];
-    var d = new Date(due+'T00:00:00'); d.setHours(0,0,0,0);
-    var n = Math.round((d - today)/86400000);
+    var n = daysLeft(due);
     if(isNaN(n)) return ['',''];
     if(n < 0) return ['마감','past'];
     if(n === 0) return ['D-DAY','dday'];
@@ -1162,7 +1102,7 @@ footer b{color:var(--ink2)}
   }
   function counts(){
     var c = {interest:0, applied:0, pass:0};
-    Object.keys(state).forEach(function(k){ if(c[state[k]] !== undefined) c[state[k]]++; });
+    $$('#grid .card').forEach(function(el){ var s = el.getAttribute('data-status'); if(s && c[s] !== undefined) c[s]++; });
     $('#c-interest').textContent = c.interest;
     $('#c-applied').textContent = c.applied;
     $('#c-pass').textContent = c.pass;
@@ -1183,13 +1123,12 @@ footer b{color:var(--ink2)}
   counts();
 
   /* ── 필터·검색·정렬 */
-  var cards = $$('#grid .card');
   var filter = 'all', region = 'all', q = '', sort = 'due';
   function visible(c){
     var tag = c.getAttribute('data-tag');
     var due = c.getAttribute('data-due');
     var openFlag = c.getAttribute('data-open') === '1';
-    var days = due ? Math.round((new Date(due+'T00:00:00') - today)/86400000) : 9999;
+    var days = daysLeft(due);
     if(filter === 'urgent' && !(due && days >= 0 && days <= 7)) return false;
     if(filter === 'teacher' && c.getAttribute('data-type') !== '강사') return false;
     if(filter === 'booth' && c.getAttribute('data-type') !== '부스') return false;
@@ -1203,6 +1142,7 @@ footer b{color:var(--ink2)}
   }
   function apply(){
     var grid = $('#grid'), shown = 0;
+    var cards = $$('#grid .card');
     cards.forEach(function(c){
       var ok = visible(c);
       c.hidden = !ok;
@@ -1245,6 +1185,60 @@ footer b{color:var(--ink2)}
     apply();
   });
   apply();
+
+  /* ── 마감 시각이 지난 공고 자동 정리 (로드 시 + 30초마다 + 탭 복귀 시) */
+  function setText(id, v){ var el = document.getElementById(id); if(el) el.textContent = v; }
+  function liveStats(){
+    var s = {total:0, today:0, week:0, urgent:0, open:0, teacher:0, booth:0, aid:0};
+    $$('#grid .card').forEach(function(el){
+      s.total++;
+      var d = daysLeft(el.getAttribute('data-due'));
+      if(d === 0) s.today++;
+      if(d > 0 && d <= 7) s.week++;
+      if(d >= 0 && d <= 7) s.urgent++;
+      if(el.getAttribute('data-open') === '1') s.open++;
+      var t = el.getAttribute('data-type');
+      if(t === '강사') s.teacher++; else if(t === '부스') s.booth++; else if(t === '지원금') s.aid++;
+    });
+    return s;
+  }
+  function refreshMeta(){
+    var s = liveStats();
+    setText('hs-today', s.today + '건'); setText('hs-week', s.week + '건');
+    setText('hs-open', s.open + '건'); setText('hs-total', s.total + '건');
+    setText('tc-all', s.total); setText('tc-urgent', s.urgent);
+    setText('tc-teacher', s.teacher); setText('tc-booth', s.booth); setText('tc-plan', s.open);
+    setText('cnt-teacher', s.teacher); setText('cnt-booth', s.booth); setText('cnt-aid', s.aid);
+    var alertBox = document.getElementById('today-alert');
+    var todayEmpty = document.getElementById('today-empty');
+    var todayLeft = $$('#today .dday-grid .card').length;
+    if(alertBox) alertBox.hidden = todayLeft === 0;
+    if(todayEmpty) todayEmpty.hidden = todayLeft !== 0;
+    var weekList = document.getElementById('week-list');
+    if(weekList) weekList.hidden = $$('#week-list .wrow').length === 0;
+  }
+  function sweep(){
+    var hit = 0;
+    $$('[data-deadline]').forEach(function(el){
+      if(!el.getAttribute('data-deadline')) return;
+      if(!isPast(el)) return;
+      if(el.parentNode) el.parentNode.removeChild(el);
+      hit++;
+    });
+    $$('.dd[data-dd]').forEach(function(el){
+      var due = el.getAttribute('data-dd');
+      if(!due) return;
+      var r = ddText(due);
+      if(!r[0]) return;
+      el.textContent = r[0]; el.className = 'dd dd-' + r[1];
+    });
+    if(hit){ counts(); }
+    refreshMeta();
+    apply();
+  }
+  sweep();
+  setInterval(sweep, 30000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) sweep(); });
 
   /* ── 체크리스트 저장 */
   var TKEY = 'babo-office-todo-v1';

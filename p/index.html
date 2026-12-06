@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>점빵스키 이용권</title>
+<style>
+  :root { color-scheme: light; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    background: #0d1b2a; color: #eaf2fb;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    text-align: center; padding: 24px; box-sizing: border-box;
+  }
+  .box { max-width: 320px; }
+  .dot {
+    width: 44px; height: 44px; margin: 0 auto 20px;
+    border: 3px solid rgba(234,242,251,.25);
+    border-top-color: #7fd1ff; border-radius: 50%;
+    animation: spin .9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  h1 { margin: 0 0 10px; font-size: 19px; font-weight: 700; letter-spacing: -.2px; }
+  p { margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: #a9c1d9; }
+  a {
+    display: inline-block; padding: 12px 20px; border-radius: 999px;
+    background: #7fd1ff; color: #0d1b2a; font-size: 14px; font-weight: 700;
+    text-decoration: none;
+  }
+  .brand { margin-top: 26px; font-size: 11px; letter-spacing: 2px; color: #5d7691; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="dot" aria-hidden="true"></div>
+    <h1>점빵스키 이용권으로 이동 중...</h1>
+    <p>잠시만 기다려 주세요.<br>자동으로 넘어가지 않으면 아래 버튼을 눌러 주세요.</p>
+    <a id="go" href="https://script.google.com/macros/s/AKfycbz8db-VhcJLZefMyrVHKuOwHRLV6LFweFY0XzUt_EIKQEUmBsrWBGLeOKsI9QaO0iVkqg/exec">이용권 열기</a>
+    <div class="brand">JEOMBBANG SKI</div>
+  </div>
+<script>
+(function () {
+  var BASE = "https://script.google.com/macros/s/AKfycbz8db-VhcJLZefMyrVHKuOwHRLV6LFweFY0XzUt_EIKQEUmBsrWBGLeOKsI9QaO0iVkqg/exec";
+  var search = window.location.search || "";
+  var hash = window.location.hash || "";
+  var target = BASE + search + hash;
+  var link = document.getElementById("go");
+  if (link) { link.href = target; }
+  window.location.replace(target);
+})();
+</script>
+</body>
+</html>

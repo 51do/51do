@@ -87,7 +87,7 @@ em{font-style:normal}
 .lede{margin-top:18px;max-width:56ch;font-size:clamp(15px,1.15vw,17px);line-height:1.78;color:var(--slate)}
 .on-ink .lede{color:#AEB4BE}
 .mono{font-family:"Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
-.hl{background:linear-gradient(transparent 62%,var(--lime) 62%,var(--lime) 94%,transparent 94%);padding:0 .06em}
+.hl{background:linear-gradient(transparent 64%,var(--lime) 64%,var(--lime) 100%);padding:0 .06em .02em}
 .rule{height:1px;background:var(--line);border:0;margin:0}
 
 /* buttons */
@@ -197,7 +197,7 @@ body.nav-open{overflow:hidden}
 
 /* ============ step on ============ */
 .stepon{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
-.stepon::before{content:"";position:absolute;inset:0;background:url(assets/opal.jpg) center/cover no-repeat;opacity:.55;mix-blend-mode:multiply;pointer-events:none}
+.stepon::before{content:"";position:absolute;inset:0;background:url(assets/opal.jpg) center/cover no-repeat;opacity:.2;mix-blend-mode:multiply;pointer-events:none}
 .stepon>.wrap{position:relative}
 .stepon-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(26px,4vw,64px);align-items:start}
 .stepon h2{margin-top:18px;max-width:16ch}
@@ -250,7 +250,7 @@ body.nav-open{overflow:hidden}
 .band .b-word{font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.22em;color:#fff;text-shadow:0 1px 12px rgba(17,18,20,.5)}
 
 /* ============ quote ============ */
-.quote{background:var(--ink);color:#fff;overflow:hidden}
+.quote{background:var(--ink);color:#fff}
 .quote::before{content:"";position:absolute;inset:0;background:url(assets/opal.jpg) center/cover;opacity:.07;pointer-events:none}
 .quote>.wrap{position:relative;z-index:1}
 .quote h2{color:#fff;margin-top:18px;max-width:20ch}
@@ -340,7 +340,7 @@ textarea.input::placeholder{color:var(--slate-2)}
 
 /* ============ location ============ */
 .loc{background:var(--steel);border-top:1px solid var(--line);overflow:hidden}
-.loc::before{content:"";position:absolute;inset:0;background:url(assets/opal.jpg) center/cover;opacity:.5;mix-blend-mode:multiply;pointer-events:none}
+.loc::before{content:"";position:absolute;inset:0;background:url(assets/opal.jpg) center/cover;opacity:.15;mix-blend-mode:multiply;pointer-events:none}
 .loc>.wrap{position:relative}
 .loc-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(26px,4vw,56px);align-items:start}
 .addr{margin-top:26px;padding:22px 0 0;border-top:1px solid var(--line-2)}
@@ -648,10 +648,6 @@ textarea.input::placeholder{color:var(--slate-2)}
                 <rect x="74" y="48" width="34" height="21" rx="4" fill="#CBFF00"/>
                 <rect x="74" y="72" width="34" height="21" rx="4" fill="#CBFF00"/>
               </g>
-              <path d="M150 118 168 42" stroke-width="2"/>
-              <path d="M158 118 176 42" stroke-width="2"/>
-              <circle cx="148" cy="120" r="6"/>
-              <circle cx="160" cy="120" r="6"/>
             </g>
           </svg>
         </div>

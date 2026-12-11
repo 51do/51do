@@ -9,4 +9,11 @@ h2{font:600 12px system-ui;margin:0 0 6px}</style></head>
 <iframe id="t1" src="./index.html" title="mobile"></iframe>
 <h2>768px</h2>
 <iframe id="t2" src="./index.html" title="tablet"></iframe>
+<script>
+setTimeout(function(){
+  document.querySelectorAll('iframe').forEach(function(f){
+    try{ f.contentDocument.querySelectorAll('.rv').forEach(function(e){ e.classList.add('in'); }); }catch(e){}
+  });
+}, 1500);
+</script>
 </body></html>

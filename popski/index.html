@@ -233,6 +233,7 @@ body.nav-open{overflow:hidden}
 .card .c-top b{color:var(--ink);font-weight:600;letter-spacing:.1em}
 .card .ill-wrap{height:clamp(118px,11vw,150px);margin:18px 0 20px;background:linear-gradient(180deg,var(--surface),#fff);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .card .ill{width:78%;height:auto}
+.card .c-body{display:flex;flex-direction:column;flex:1;min-width:0}
 .card h3{font-size:clamp(18px,1.4vw,21px);font-weight:700;letter-spacing:-.028em}
 .card p{margin-top:10px;font-size:14.5px;line-height:1.72;color:var(--slate);flex:1}
 .card .c-link{display:inline-flex;align-items:center;gap:7px;margin-top:20px;font-size:13px;font-weight:700;color:var(--ink)}
@@ -430,6 +431,7 @@ textarea.input::placeholder{color:var(--slate-2)}
   .stepcard{order:-1}
   .cards{grid-template-columns:1fr}
   .card{flex-direction:row;align-items:center;gap:18px;padding:18px}
+  .card .c-body{flex:1}
   .card .ill-wrap{width:118px;height:96px;margin:0;flex:none}
   .card .c-top{display:none}
   .card h3{font-size:17px}
@@ -452,9 +454,9 @@ textarea.input::placeholder{color:var(--slate-2)}
   .sec-head{grid-template-columns:1fr;gap:10px}
   .sec-count{padding:0}
   .hero h1{font-size:clamp(36px,10.4vw,48px)}
-  .hero-actions{gap:8px}
-  .hero-actions .btn{flex:1 1 auto;min-width:calc(50% - 4px)}
-  .hero-phone{width:100%;justify-content:space-between;border:1px solid var(--line-2);border-radius:12px;padding:0 14px;margin-top:2px}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hero-actions .btn{width:100%;padding:0 12px}
+  .hero-phone{width:100%;grid-column:1 / -1;justify-content:space-between;border:1px solid var(--line-2);border-radius:12px;padding:0 14px;margin-top:2px}
   .item .it-txt{gap:6px;flex-direction:column;align-items:flex-start}
   .item{padding:12px 0}
   .ft-links{grid-template-columns:1fr}
@@ -650,12 +652,13 @@ textarea.input::placeholder{color:var(--slate-2)}
               </g>
             </g>
           </svg>
-        </div>
+        </div><div class="c-body">
         <h3>스키 장비 렌탈</h3>
         <p>스키를 타는 하루에 필요한 장비 대여. 이용 날짜와 필요한 사이즈를 먼저 확인해 주세요.</p>
         <a class="c-link" href="#quote">견적에 담기
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
+        </div>
       </article>
 
       <article class="card rv" style="--d:90ms">
@@ -670,12 +673,13 @@ textarea.input::placeholder{color:var(--slate-2)}
               </g>
             </g>
           </svg>
-        </div>
+        </div><div class="c-body">
         <h3>스노보드 장비 렌탈</h3>
         <p>오늘은 보드를 타고 싶은 날. 방문 일정에 맞는 장비 대여를 준비하세요.</p>
         <a class="c-link" href="#quote">견적에 담기
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
+        </div>
       </article>
 
       <article class="card rv" style="--d:180ms">
@@ -689,12 +693,13 @@ textarea.input::placeholder{color:var(--slate-2)}
               <rect x="117" y="88" width="16" height="11" rx="3" fill="#CBFF00"/>
             </g>
           </svg>
-        </div>
+        </div><div class="c-body">
         <h3>스키복·보드복 렌탈</h3>
         <p>장비와 함께 의류까지 한곳에서. 대여 가능한 품목과 사이즈를 확인해 주세요.</p>
         <a class="c-link" href="#quote">견적에 담기
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
+        </div>
       </article>
     </div>
     <p class="disclaim">장비와 의류 그림은 서비스를 소개하기 위한 일러스트입니다. 실제 대여 품목과 디자인은 매장에서 확인해 주세요.</p>

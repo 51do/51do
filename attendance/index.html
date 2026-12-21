@@ -53,6 +53,7 @@ a{color:var(--primary);}
 .hidden{display:none !important;}
 .muted{color:var(--muted);}
 .nowrap{white-space:nowrap;}
+.show-mob{display:none;}
 
 .container{
   width:100%;
@@ -192,9 +193,9 @@ a{color:var(--primary);}
 .cal-head p{margin:3px 0 0;font-size:12px;color:var(--muted);}
 .month-nav{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;flex:0 0 auto;}
 .month-label{font-size:15px;font-weight:800;min-width:98px;text-align:center;white-space:nowrap;}
-.month-picker{
+.month-nav .month-picker{
   width:124px;height:34px;border:1px solid var(--line-strong);border-radius:9px;padding:0 6px;
-  font-size:12px;background:#fff;color:var(--ink-2);
+  font-size:12px;background:#fff;color:var(--ink-2);flex:0 0 auto;
 }
 
 /* 범례 */
@@ -251,6 +252,7 @@ a{color:var(--primary);}
 }
 .chip .chip-name{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;}
 .chip .chip-type{flex:0 0 auto;opacity:.92;font-weight:650;font-size:9.5px;}
+.chip .chip-type-m{display:none;}
 .chip .chip-check{flex:0 0 auto;font-size:9px;font-weight:900;}
 .chip.approved{color:#fff;border:1px solid transparent;box-shadow:0 1px 2px rgba(15,23,42,.12);}
 .chip.approved.mine{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #0f172a;}
@@ -555,38 +557,171 @@ body.busy .busy-bar{width:72%;opacity:1;animation:busySlide 1.4s ease-in-out inf
   .side-col{display:grid;grid-template-columns:1fr 1fr;align-items:start;}
   .settings-grid{grid-template-columns:1fr;}
 }
+@media (min-width:761px) and (max-width:820px){
+  /* 태블릿 세로 폭: 달력 7열이 가로 스크롤 없이 들어가도록 */
+  .cal-scroll{overflow-x:visible;padding:0;margin:0;}
+  .cal-grid{min-width:0;width:100%;gap:5px;}
+  .cal-cell{min-height:100px;}
+  .chip{font-size:9.5px;padding:2px 4px;}
+  .chip .chip-type,.chip .chip-check,.chip .pending-tag{display:none;}
+  .chip .chip-type-m{display:inline-block;font-size:8.5px;font-weight:800;opacity:.9;}
+  .legend .chip .chip-type{display:inline;}
+  .legend .chip .chip-type-m{display:none;}
+}
 @media (max-width:760px){
-  .container{padding:14px 12px 46px;}
-  .topbar-inner{padding:10px 12px;gap:8px;flex-wrap:wrap;}
-  .top-actions{flex:1 1 auto;justify-content:flex-end;}
-  .brand-logo{width:36px;height:36px;border-radius:11px;font-size:15px;}
-  .brand h1{font-size:16.5px;}
-  .brand p{font-size:10.5px;}
-  .top-actions{gap:6px;}
-  .mode-pill{padding:5px 9px;font-size:11px;}
-  .top-actions .btn.sm{min-height:32px;padding:0 9px;font-size:11.5px;}
-  .card{padding:15px;border-radius:14px;}
-  .calendar-card{padding:14px 12px 16px;}
-  .side-col{display:flex;}
-  .cal-head h2{font-size:15.5px;}
-  .month-label{font-size:14px;min-width:88px;}
-  .month-nav{gap:4px;flex-wrap:wrap;justify-content:flex-end;}
-  .month-picker{width:112px;font-size:11px;}
-  .side-col .card{padding:16px 15px;}
-  .admin-tabs{padding:4px;gap:2px;}
-  .admin-tab{padding:8px 10px;font-size:12px;}
+  .container{padding:10px 10px 46px;}
+  .hide-mob{display:none !important;}
+  .show-mob{display:inline;}
+
+  /* 상단 바: 한 줄 컴팩트 */
+  .topbar-inner{padding:6px 8px;gap:4px;flex-wrap:nowrap;}
+  .brand{gap:7px;min-width:0;}
+  .brand-logo{width:30px;height:30px;border-radius:9px;font-size:13px;}
+  .brand h1{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .brand p{display:none;}
+  .top-actions{flex:0 1 auto;gap:4px;flex-wrap:nowrap;justify-content:flex-end;min-width:0;}
+  .mode-pill{padding:4px 6px;font-size:10.5px;gap:4px;}
+  .mode-pill .mode-dot{width:6px;height:6px;}
+  .top-actions .btn.sm{min-height:30px;padding:0 7px;font-size:11px;}
+  #refreshBtn{width:30px;padding:0;gap:0;flex:0 0 auto;}
+  #refreshBtn .btn-label{display:none;}
+  #refreshBtn .refresh-ico{font-size:15px;line-height:1;}
+
+  /* 안내 배너 컴팩트 */
+  .mode-notice,.sample-banner{padding:7px 9px;margin-bottom:7px;border-radius:10px;font-size:11.5px;line-height:1.4;gap:5px 8px;}
+  .mode-notice .btn.xs,.sample-banner .btn.xs{min-height:26px;padding:0 7px;font-size:10.5px;}
+  .live-note{margin:0 2px 8px;font-size:11px;}
+
+  .card{padding:14px 12px;border-radius:14px;}
+  .side-col{display:flex;gap:12px;}
+  .side-col .card{padding:14px 12px;}
+  .calendar-card{padding:12px 10px;}
+
+  /* 달력 헤더 */
+  .cal-head{gap:8px;}
+  .cal-head > div:first-child{flex:1 1 100%;}
+  .cal-head h2{font-size:15px;}
+  .cal-head p{font-size:11px;margin-top:1px;}
+  .month-nav{width:100%;flex:1 1 100%;gap:4px;flex-wrap:nowrap;justify-content:space-between;}
+  .month-nav .icon-btn{width:32px;height:32px;font-size:17px;flex:0 0 auto;}
+  .month-label{font-size:13.5px;min-width:0;flex:1 1 auto;}
+  .month-nav .month-picker{width:112px;height:32px;font-size:10.5px;padding:0 3px;flex:0 0 auto;}
+  .month-nav .btn.xs{min-height:32px;padding:0 8px;font-size:11px;flex:0 0 auto;}
+
+  /* 범례 */
+  .legend{gap:5px 10px;margin:8px 0 6px;padding:5px 8px;border-radius:8px;font-size:10.5px;}
+  .legend .chip{font-size:9.5px;padding:1.5px 4px;}
+  .legend .chip .chip-type{display:inline;font-size:9px;}
+  .legend .chip .chip-type-m{display:none;}
+  .legend-hint{display:none;}
+  .mobile-quick{margin:0 0 4px;}
+  .mobile-quick .btn{min-height:30px;padding:0 10px;font-size:11.5px;}
+
+  /* 달력: 7열이 화면 폭에 꼭 맞게 (가로 스크롤 없음) */
+  .cal-scroll{overflow-x:visible;padding:0;margin:0;}
+  .cal-grid{min-width:0;width:100%;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;}
+  .cal-dow{font-size:10.5px;padding:2px 0 1px;letter-spacing:0;}
+  .cal-cell{min-height:78px;border-radius:8px;padding:3px 2px 4px;gap:2px;}
+  .cal-day-head{padding:0 1px;min-height:15px;gap:1px;}
+  .day-num{font-size:11px;}
+  .today-tag{font-size:7.5px;padding:0 3px;line-height:1.5;}
+  .cal-chips{gap:2px;}
+  .chip{padding:1.5px 2px;border-radius:4px;font-size:9px;gap:1px;line-height:1.25;}
+  .chip .chip-name{flex:0 1 auto;min-width:0;}
+  .chip .chip-type{display:none;}
+  .chip .chip-check,.chip .pending-tag{display:none;}
+  .chip .chip-type-m{display:inline-block;flex:0 0 auto;font-size:8px;font-weight:800;opacity:.9;}
+  .chip.pending{border-width:1px;padding:1px 2px;}
+  .chip-overflow{font-size:8.5px;padding-left:0;text-align:center;}
+
+  /* 신청 폼 */
+  .form-row{gap:8px;}
+  .form-row.date-row{grid-template-columns:1fr 1fr;gap:6px;}
+  input[type="text"],input[type="password"],input[type="url"],input[type="date"],input[type="month"],input[type="number"],select,textarea{font-size:16px;min-height:42px;padding:8px 9px;}
+  .form-row.date-row input[type="date"]{font-size:14px;padding:8px 6px;}
+  .request-card .card-head{margin-bottom:8px;}
+  .card-head h2{font-size:15.5px;}
+  .card-head p{font-size:11.5px;}
+
+  /* 관리자 */
+  .admin-bar{padding:9px 10px;border-radius:12px;gap:6px;margin-bottom:10px;}
+  .admin-title-wrap{gap:6px;}
+  .admin-lock{font-size:11.5px;padding:3px 8px;}
+  .admin-sub{font-size:11px;}
+  .admin-bar .btn.sm{min-height:30px;padding:0 9px;font-size:11px;}
+  .admin-tabs{padding:4px;gap:2px;margin-bottom:12px;}
+  .admin-tab{padding:7px 9px;font-size:11.5px;}
+  .admin-content{gap:14px;}
+  .admin-section-head{gap:8px;margin-bottom:10px;align-items:center;}
   .admin-section-head h2{font-size:16px;}
-  .pending-grid{grid-template-columns:1fr;}
-  .form-row{grid-template-columns:1fr 1fr;gap:8px;}
-  .modal-head{padding:15px 16px 10px;}
-  .modal-body{padding:14px 16px;}
-  .modal-foot{padding:11px 16px 15px;}
+  .admin-section-head p{font-size:11.5px;line-height:1.45;}
+  .admin-section-head .btn{min-height:34px;font-size:12px;padding:0 11px;}
+  .pending-grid{grid-template-columns:1fr;gap:10px;}
+  .pending-card{padding:12px;gap:8px;border-radius:12px;}
+  .avatar{width:34px;height:34px;font-size:13px;}
+  .p-name{font-size:14px;}
+  .p-sub{font-size:10.5px;}
+  .pc-actions .btn{min-height:40px;}
+  .sub-head{margin:16px 2px 8px;}
+  .sub-head h3{font-size:14px;}
+
+  /* 표 → 모바일 카드형 (가로 잘림 없음) */
+  .table-card{padding:12px 10px;}
+  .table-card .card-head{margin-bottom:8px;}
+  .table-card .card-head h2{font-size:15px;}
+  .chip-note{font-size:10px;padding:2px 7px;}
+  .table-card,.table-card.flush{background:transparent;border:0;box-shadow:none;padding:0;}
+  .table-scroll{overflow-x:visible;border:0;border-radius:0;}
+  .data-table,.summary-table{display:block;width:100%;min-width:0;font-size:12.5px;}
+  .data-table thead{display:none;}
+  .data-table tbody,.data-table tfoot{display:flex;flex-direction:column;gap:8px;}
+  .data-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:#fff;box-shadow:var(--shadow-sm);}
+  .data-table tbody tr:hover{background:#fff;}
+  .data-table td{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;border:0;padding:0;background:transparent !important;text-align:left;white-space:normal;font-size:12.5px;line-height:1.4;overflow-wrap:anywhere;}
+  .data-table td::before{content:attr(data-label);font-size:9.5px;font-weight:750;color:var(--muted);letter-spacing:0;line-height:1.3;}
+  .data-table td:not([data-label])::before{display:none;}
+  .data-table td.cell-head{grid-column:1/-1;padding-bottom:6px;margin-bottom:1px;border-bottom:1px solid #f1f5f9;font-size:14px;font-weight:800;}
+  .data-table td.cell-head .cell-name{font-size:14px;font-weight:800;}
+  .data-table td.nowrap{white-space:normal;}
+  .data-table td.memo-cell{max-width:none;}
+  .data-table td.sum-cell{text-align:left;white-space:normal;font-size:13px;font-weight:800;color:var(--ink);}
+  .data-table td.sum-main{background:#eff6ff !important;border-radius:8px;padding:5px 8px;}
+  .data-table td.sum-main::before{color:#1d4ed8;}
+  .data-table td.action-cell{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-top:1px;}
+  .data-table td.action-cell .btn{margin-right:0;min-height:32px;padding:0 10px;font-size:12px;}
+  .data-table td[colspan]{display:none;}
+  .data-table tfoot tr{background:#eef2f7;border-color:var(--line-strong);}
+  .data-table tfoot td{padding:0;border:0;background:transparent;white-space:normal;font-size:13px;font-weight:800;}
+  .data-table tfoot td:first-child{grid-column:1/-1;padding-bottom:5px;border-bottom:1px dashed var(--line-strong);font-size:12.5px;color:var(--ink-2);}
+  .mini-note{font-size:10px;}
+
+  /* 설정 · 모달 */
+  .settings-card h3{font-size:15px;}
   .share-row{flex-direction:column;align-items:stretch;}
-  .empty-state.card-empty{padding:28px 14px;}
+  .modal-overlay{padding:10px;}
+  .modal{max-height:calc(100vh - 20px);border-radius:16px;}
+  .modal-head{padding:14px 14px 10px;}
+  .modal-head h3{font-size:15.5px;}
+  .modal-body{padding:12px 14px;}
+  .modal-foot{padding:10px 14px 13px;}
+  .modal-foot .btn{flex:1 1 auto;}
+  .empty-state.card-empty{padding:26px 12px;}
 }
 @media (max-width:420px){
-  .brand p{display:none;}
   .form-row{grid-template-columns:1fr;}
+  .form-row.date-row{grid-template-columns:1fr 1fr;}
+  .topbar-inner{padding:6px 7px;}
+  .brand-logo{width:28px;height:28px;font-size:12.5px;}
+  .brand h1{font-size:14px;}
+  .mode-pill{font-size:10px;padding:4px 5px;gap:3px;}
+  .top-actions .btn.sm{font-size:10.5px;padding:0 6px;}
+  #refreshBtn{width:28px;padding:0;}
+}
+@media (max-width:370px){
+  .brand h1{font-size:13px;}
+  .container{padding-left:8px;padding-right:8px;}
+  .calendar-card{padding:10px 8px;}
+  .month-nav .month-picker{width:102px;font-size:10px;}
 }
 </style>
 </head>
@@ -603,7 +738,7 @@ body.busy .busy-bar{width:72%;opacity:1;animation:busySlide 1.4s ease-in-out inf
     </div>
     <div class="top-actions">
       <span class="mode-pill preview" id="modeBadge" title=""><span class="mode-dot"></span><span id="modeBadgeText">불러오는 중</span></span>
-      <button type="button" class="btn ghost sm" id="refreshBtn" data-action="refresh" title="최신 정보로 새로고침">↻ 새로고침</button>
+      <button type="button" class="btn ghost sm" id="refreshBtn" data-action="refresh" title="최신 정보로 새로고침" aria-label="새로고침"><span class="refresh-ico" aria-hidden="true">↻</span><span class="btn-label"> 새로고침</span></button>
       <button type="button" class="btn dark sm" id="adminToggleBtn" data-action="admin-toggle">관리자 모드</button>
     </div>
   </div>
@@ -743,6 +878,8 @@ function empInitial(name){
 }
 function typeWeight(type){ return TYPE_MAP[type] ? TYPE_MAP[type].weight : 1; }
 function typeSlug(type){ return TYPE_MAP[type] ? TYPE_MAP[type].slug : 'etc'; }
+const TYPE_SHORT = { '정기휴무':'정', '연차':'연', '반차':'반', '병가':'병', '기타':'기' };
+function typeShort(type){ return TYPE_SHORT[type] || String(type || '휴').slice(0, 1); }
 function fmtDays(n){
   const v = Math.round(Number(n || 0) * 10) / 10;
   return (Number.isInteger(v) ? v : v.toFixed(1)) + '일';
@@ -1203,8 +1340,8 @@ function render(){
 
 function sampleBannerHTML(){
   if(!(app.mode === 'preview' && app.sample)) return '';
-  return '<div class="sample-banner"><span><b>예시 데이터</b>를 보고 있습니다. 실제 운영 전에는 설정에서 초기화하거나 공유 모드로 연결하세요.</span>'
-    + '<button type="button" class="btn ghost xs" data-action="clear-preview">예시 데이터 지우기</button></div>';
+  return '<div class="sample-banner"><span><b>예시 데이터</b><span class="hide-mob">를 보고 있습니다. 실제 운영 전에는 설정에서 초기화하거나 공유 모드로 연결하세요.</span><span class="show-mob">를 보고 있습니다.</span></span>'
+    + '<button type="button" class="btn ghost xs" data-action="clear-preview"><span class="hide-mob">예시 데이터 지우기</span><span class="show-mob">예시 지우기</span></button></div>';
 }
 
 function modeNoticeHTML(){
@@ -1212,8 +1349,8 @@ function modeNoticeHTML(){
     const sync = app.lastSync ? ' · 마지막 갱신 ' + pad2(app.lastSync.getHours()) + ':' + pad2(app.lastSync.getMinutes()) : '';
     return '<div class="live-note"><span class="live-dot"></span>공유 모드 · Google 스프레드시트와 동기화됨' + sync + '</div>';
   }
-  return '<div class="mode-notice"><span><b>미리보기 모드</b> · 지금 화면은 이 브라우저에만 저장됩니다. 직원들과 공유하려면 <b>관리자 모드 → 설정</b>에서 Google 시트를 연결하세요.</span>'
-    + (app.admin ? '' : '<button type="button" class="btn ghost xs" data-action="admin-toggle">관리자 설정 열기</button>') + '</div>';
+  return '<div class="mode-notice"><span><b>미리보기 모드</b><span class="hide-mob"> · 지금 화면은 이 브라우저에만 저장됩니다. 직원들과 공유하려면 <b>관리자 모드 → 설정</b>에서 Google 시트를 연결하세요.</span><span class="show-mob"> · 이 브라우저에만 저장됩니다.</span></span>'
+    + (app.admin ? '' : '<button type="button" class="btn ghost xs" data-action="admin-toggle"><span class="hide-mob">관리자 설정 열기</span><span class="show-mob">관리자 설정</span></button>') + '</div>';
 }
 
 function monthHeaderHTML(kind){
@@ -1281,14 +1418,15 @@ function calendarHTML(ym, highlightMine){
     const chips = dayLeaves.slice(0, maxChips).map(function(l){
       const nm = empName(l);
       const mine = !!highlightMine && l.employeeId === app.meId;
+      const shortType = '<span class="chip-type-m" aria-hidden="true">' + esc(typeShort(l.type)) + '</span>';
       if(l.status === '승인'){
         return '<span class="chip approved t-' + typeSlug(l.type) + (mine ? ' mine' : '') + '" title="' + esc(nm + ' · ' + l.type + ' · 승인 완료' + (mine ? ' (내 휴무)' : '')) + '">'
-          + '<span class="chip-name">' + esc(nm) + '</span><span class="chip-type">' + esc(l.type) + '</span><span class="chip-check">✓</span></span>';
+          + '<span class="chip-name">' + esc(nm) + '</span><span class="chip-type">' + esc(l.type) + '</span>' + shortType + '<span class="chip-check">✓</span></span>';
       }
       return '<span class="chip pending' + (mine ? ' mine' : '') + '" title="' + esc(nm + ' · ' + l.type + ' · 승인 대기' + (mine ? ' (내 휴무)' : '')) + '">'
-        + '<span class="chip-name">' + esc(nm) + '</span><span class="chip-type">' + esc(l.type) + '</span><span class="pending-tag">대기</span></span>';
+        + '<span class="chip-name">' + esc(nm) + '</span><span class="chip-type">' + esc(l.type) + '</span>' + shortType + '<span class="pending-tag">대기</span></span>';
     }).join('');
-    const more = dayLeaves.length > maxChips ? '<span class="chip-overflow">+' + (dayLeaves.length - maxChips) + '건 더보기</span>' : '';
+    const more = dayLeaves.length > maxChips ? '<span class="chip-overflow" aria-label="' + (dayLeaves.length - maxChips) + '건 더보기"><span class="hide-mob">+' + (dayLeaves.length - maxChips) + '건 더보기</span><span class="show-mob">+' + (dayLeaves.length - maxChips) + '</span></span>' : '';
 
     html += '<div class="cal-cell' + (inMonth ? '' : ' out') + (isToday ? ' today' : '') + ' dow-' + dowIdx + '" role="button" tabindex="0" data-action="open-day" data-date="' + dateStr + '" aria-label="' + dateStr + ' 휴무 자세히 보기">'
       + '<div class="cal-day-head"><span class="day-num">' + dayNum + '</span>' + (isToday ? '<span class="today-tag">오늘</span>' : '') + '</div>'
@@ -1357,16 +1495,16 @@ function requestFormHTML(active){
         return '<option value="' + esc(e.id) + '"' + (selId === e.id ? ' selected' : '') + '>' + esc(e.name) + (e.store ? ' · ' + esc(e.store) : '') + '</option>';
       }).join('')
     + '</select></div>'
-    + '<div class="form-row">'
     + '<div class="field"><label for="reqType">휴무 유형</label>'
     + '<select id="reqType" data-field="type">'
     + LEAVE_TYPES.map(function(t){ return '<option value="' + t.key + '"' + (d.type === t.key ? ' selected' : '') + '>' + t.key + '</option>'; }).join('')
     + '</select></div>'
+    + '<div class="form-row date-row">'
     + '<div class="field"><label for="reqStart">시작일 <span class="req-star">*</span></label>'
     + '<input type="date" id="reqStart" data-field="startDate" value="' + esc(d.startDate) + '" required></div>'
-    + '</div>'
     + '<div class="field"><label for="reqEnd" id="reqEndLabel">종료일' + (isHalf ? ' <span class="label-note">반차는 하루만</span>' : '') + '</label>'
     + '<input type="date" id="reqEnd" data-field="endDate" value="' + esc(d.endDate) + '"' + (isHalf ? ' disabled' : '') + '></div>'
+    + '</div>'
     + '<div class="field"><label for="reqReason">사유 <span class="label-note">선택</span></label>'
     + '<input type="text" id="reqReason" data-field="reason" maxlength="300" placeholder="예: 병원 진료, 가족 행사" value="' + esc(d.reason) + '"></div>'
     + '<div id="conflictNotice">' + conflictNoticeHTML() + '</div>'
@@ -1478,7 +1616,7 @@ function adminViewHTML(){
   ];
   if(!tabs.some(t => t[0] === app.adminTab)) app.adminTab = 'pending';
   return '<div class="admin-bar">'
-    + '<div class="admin-title-wrap"><span class="admin-lock">관리자 모드</span><span class="admin-sub">점빵스키 · 재직 ' + activeCount + '명 · 주 6일 근무 기준</span></div>'
+    + '<div class="admin-title-wrap"><span class="admin-lock">관리자 모드</span><span class="admin-sub"><span class="hide-mob">점빵스키 · 재직 ' + activeCount + '명 · 주 6일 근무 기준</span><span class="show-mob">재직 ' + activeCount + '명 · 주 6일 기준</span></span></div>'
     + '<button type="button" class="btn admin-exit sm" data-action="admin-toggle">직원 화면으로</button>'
     + '</div>'
     + '<nav class="admin-tabs">' + tabs.map(function(t){
@@ -1551,14 +1689,14 @@ function processedHistoryHTML(){
     + '<thead><tr><th>직원명</th><th>휴무 유형</th><th>휴무 기간</th><th>상태</th><th>사유 / 반려 사유</th><th>처리일</th><th>관리</th></tr></thead>'
     + '<tbody>' + list.map(function(l){
         return '<tr>'
-          + '<td class="strong">' + esc(empName(l)) + '</td>'
-          + '<td><span class="type-badge t-' + typeSlug(l.type) + '">' + esc(l.type) + '</span></td>'
-          + '<td class="nowrap">' + leaveRangeText(l) + '</td>'
-          + '<td>' + statusBadgeHTML(l.status) + '</td>'
-          + '<td class="memo-cell">' + (l.reason ? esc(l.reason) : '<span class="muted">—</span>')
+          + '<td class="strong cell-head">' + esc(empName(l)) + '</td>'
+          + '<td data-label="휴무 유형"><span class="type-badge t-' + typeSlug(l.type) + '">' + esc(l.type) + '</span></td>'
+          + '<td class="nowrap" data-label="휴무 기간">' + leaveRangeText(l) + '</td>'
+          + '<td data-label="상태">' + statusBadgeHTML(l.status) + '</td>'
+          + '<td class="memo-cell" data-label="사유">' + (l.reason ? esc(l.reason) : '<span class="muted">—</span>')
           + (l.status === '반려' && l.rejectReason ? '<div class="reject-reason">반려 사유: ' + esc(l.rejectReason) + '</div>' : '') + '</td>'
-          + '<td class="muted nowrap">' + esc(String(l.decidedAt || '').slice(0, 16)) + '</td>'
-          + '<td><button type="button" class="btn ghost xs danger-text" data-action="delete-leave" data-id="' + esc(l.id) + '">' + (l.status === '승인' ? '승인 취소' : '삭제') + '</button></td>'
+          + '<td class="muted nowrap" data-label="처리일">' + esc(String(l.decidedAt || '').slice(0, 16)) + '</td>'
+          + '<td class="action-cell"><button type="button" class="btn ghost xs danger-text" data-action="delete-leave" data-id="' + esc(l.id) + '">' + (l.status === '승인' ? '승인 취소' : '삭제') + '</button></td>'
           + '</tr>';
       }).join('') + '</tbody></table></div></div></section>';
 }
@@ -1604,17 +1742,17 @@ function summaryTableHTML(sum){
   });
   const rowsHtml = sum.rows.map(function(r){
     return '<tr>'
-      + '<td class="name-cell"><div class="cell-name">' + esc(r.emp.name) + (r.emp.status === '퇴사' ? '<span class="mini-tag">퇴사</span>' : '') + '</div>'
+      + '<td class="name-cell cell-head"><div class="cell-name">' + esc(r.emp.name) + (r.emp.status === '퇴사' ? '<span class="mini-tag">퇴사</span>' : '') + '</div>'
       + (r.pendingCount ? '<div class="mini-note amber">승인 대기 ' + r.pendingCount + '건</div>' : '') + '</td>'
-      + '<td class="sum-cell sum-main">' + fmtDays(r.used) + '</td>'
-      + '<td class="sum-cell sum-main" title="월 ' + sum.dim + '일 - 휴무 ' + fmtDays(r.used) + '">' + fmtDays(r.workDays) + '</td>'
-      + '<td class="sum-cell">' + (r.bd['정기휴무'] ? fmtDays(r.bd['정기휴무']) : '—') + '</td>'
-      + '<td class="sum-cell">' + (r.bd['연차'] ? fmtDays(r.bd['연차']) : '—') + '</td>'
-      + '<td class="sum-cell">' + (r.bd['반차'] ? fmtDays(r.bd['반차']) : '—') + '</td>'
-      + '<td class="sum-cell">' + (r.bd['병가'] ? fmtDays(r.bd['병가']) : '—') + '</td>'
-      + '<td class="sum-cell">' + (r.bd['기타'] ? fmtDays(r.bd['기타']) : '—') + '</td>'
-      + '<td>' + esc(r.emp.store || '점빵스키') + '</td>'
-      + '<td><span class="emp-status ' + (r.emp.status === '퇴사' ? 'off' : 'on') + '">' + esc(r.emp.status || '재직') + '</span></td>'
+      + '<td class="sum-cell sum-main" data-label="사용 휴무 일수">' + fmtDays(r.used) + '</td>'
+      + '<td class="sum-cell sum-main" data-label="출근 일수" title="월 ' + sum.dim + '일 - 휴무 ' + fmtDays(r.used) + '">' + fmtDays(r.workDays) + '</td>'
+      + '<td class="sum-cell" data-label="정기휴무">' + (r.bd['정기휴무'] ? fmtDays(r.bd['정기휴무']) : '—') + '</td>'
+      + '<td class="sum-cell" data-label="연차">' + (r.bd['연차'] ? fmtDays(r.bd['연차']) : '—') + '</td>'
+      + '<td class="sum-cell" data-label="반차">' + (r.bd['반차'] ? fmtDays(r.bd['반차']) : '—') + '</td>'
+      + '<td class="sum-cell" data-label="병가">' + (r.bd['병가'] ? fmtDays(r.bd['병가']) : '—') + '</td>'
+      + '<td class="sum-cell" data-label="기타">' + (r.bd['기타'] ? fmtDays(r.bd['기타']) : '—') + '</td>'
+      + '<td data-label="매장">' + esc(r.emp.store || '점빵스키') + '</td>'
+      + '<td data-label="재직 상태"><span class="emp-status ' + (r.emp.status === '퇴사' ? 'off' : 'on') + '">' + esc(r.emp.status || '재직') + '</span></td>'
       + '</tr>';
   }).join('');
   return '<div class="table-scroll"><table class="data-table summary-table">'
@@ -1632,13 +1770,13 @@ function summaryTableHTML(sum){
     + '<tbody>' + rowsHtml + '</tbody>'
     + '<tfoot><tr>'
     + '<td>합계 (' + sum.rows.length + '명)</td>'
-    + '<td class="sum-cell">' + fmtDays(totals.used) + '</td>'
-    + '<td class="sum-cell">' + fmtDays(totals.work) + '</td>'
-    + '<td class="sum-cell">' + (totals['정기휴무'] ? fmtDays(totals['정기휴무']) : '—') + '</td>'
-    + '<td class="sum-cell">' + (totals['연차'] ? fmtDays(totals['연차']) : '—') + '</td>'
-    + '<td class="sum-cell">' + (totals['반차'] ? fmtDays(totals['반차']) : '—') + '</td>'
-    + '<td class="sum-cell">' + (totals['병가'] ? fmtDays(totals['병가']) : '—') + '</td>'
-    + '<td class="sum-cell">' + (totals['기타'] ? fmtDays(totals['기타']) : '—') + '</td>'
+    + '<td class="sum-cell" data-label="사용 휴무 일수">' + fmtDays(totals.used) + '</td>'
+    + '<td class="sum-cell" data-label="출근 일수">' + fmtDays(totals.work) + '</td>'
+    + '<td class="sum-cell" data-label="정기휴무">' + (totals['정기휴무'] ? fmtDays(totals['정기휴무']) : '—') + '</td>'
+    + '<td class="sum-cell" data-label="연차">' + (totals['연차'] ? fmtDays(totals['연차']) : '—') + '</td>'
+    + '<td class="sum-cell" data-label="반차">' + (totals['반차'] ? fmtDays(totals['반차']) : '—') + '</td>'
+    + '<td class="sum-cell" data-label="병가">' + (totals['병가'] ? fmtDays(totals['병가']) : '—') + '</td>'
+    + '<td class="sum-cell" data-label="기타">' + (totals['기타'] ? fmtDays(totals['기타']) : '—') + '</td>'
     + '<td colspan="2"></td>'
     + '</tr></tfoot></table></div>';
 }
@@ -1652,15 +1790,15 @@ function monthDetailTableHTML(details){
           ? '<button type="button" class="btn approve xs" data-action="approve-leave" data-id="' + esc(l.id) + '">승인</button><button type="button" class="btn reject xs" data-action="reject-leave" data-id="' + esc(l.id) + '">반려</button>'
           : '<button type="button" class="btn ghost xs danger-text" data-action="delete-leave" data-id="' + esc(l.id) + '">' + (l.status === '승인' ? '승인 취소' : '삭제') + '</button>';
         return '<tr>'
-          + '<td class="strong">' + esc(empName(l)) + '</td>'
-          + '<td><span class="type-badge t-' + typeSlug(l.type) + '">' + esc(l.type) + '</span></td>'
-          + '<td class="nowrap">' + fmtDateShort(l.startDate) + '</td>'
-          + '<td class="nowrap">' + fmtDateShort(l.endDate) + '</td>'
-          + '<td class="nowrap">' + fmtDays(leaveWeightedDays(l)) + '</td>'
-          + '<td>' + statusBadgeHTML(l.status) + '</td>'
-          + '<td class="memo-cell">' + (l.reason ? esc(l.reason) : '<span class="muted">—</span>')
+          + '<td class="strong cell-head">' + esc(empName(l)) + '</td>'
+          + '<td data-label="휴무 유형"><span class="type-badge t-' + typeSlug(l.type) + '">' + esc(l.type) + '</span></td>'
+          + '<td class="nowrap" data-label="시작일">' + fmtDateShort(l.startDate) + '</td>'
+          + '<td class="nowrap" data-label="종료일">' + fmtDateShort(l.endDate) + '</td>'
+          + '<td class="nowrap" data-label="일수">' + fmtDays(leaveWeightedDays(l)) + '</td>'
+          + '<td data-label="상태">' + statusBadgeHTML(l.status) + '</td>'
+          + '<td class="memo-cell" data-label="사유">' + (l.reason ? esc(l.reason) : '<span class="muted">—</span>')
           + (l.status === '반려' && l.rejectReason ? '<div class="reject-reason">반려 사유: ' + esc(l.rejectReason) + '</div>' : '') + '</td>'
-          + '<td class="muted nowrap">' + esc(String(l.createdAt || '').slice(0, 16)) + '</td>'
+          + '<td class="muted nowrap" data-label="신청일">' + esc(String(l.createdAt || '').slice(0, 16)) + '</td>'
           + '<td class="action-cell">' + actions + '</td>'
           + '</tr>';
       }).join('') + '</tbody></table></div>';
@@ -1702,11 +1840,11 @@ function employeesTabHTML(){
     + '<thead><tr><th>직원명</th><th>소속/매장</th><th>재직 상태</th><th>메모</th><th>등록일</th><th>관리</th></tr></thead>'
     + '<tbody>' + sorted.map(function(e){
         return '<tr>'
-          + '<td class="strong">' + esc(e.name) + '</td>'
-          + '<td>' + esc(e.store || '점빵스키') + '</td>'
-          + '<td><span class="emp-status ' + (e.status === '퇴사' ? 'off' : 'on') + '">' + esc(e.status || '재직') + '</span></td>'
-          + '<td class="memo-cell">' + (e.memo ? esc(e.memo) : '<span class="muted">—</span>') + '</td>'
-          + '<td class="muted nowrap">' + esc(String(e.createdAt || '').slice(0, 10)) + '</td>'
+          + '<td class="strong cell-head">' + esc(e.name) + '</td>'
+          + '<td data-label="소속/매장">' + esc(e.store || '점빵스키') + '</td>'
+          + '<td data-label="재직 상태"><span class="emp-status ' + (e.status === '퇴사' ? 'off' : 'on') + '">' + esc(e.status || '재직') + '</span></td>'
+          + '<td class="memo-cell" data-label="메모">' + (e.memo ? esc(e.memo) : '<span class="muted">—</span>') + '</td>'
+          + '<td class="muted nowrap" data-label="등록일">' + esc(String(e.createdAt || '').slice(0, 10)) + '</td>'
           + '<td class="action-cell">'
           + '<button type="button" class="btn ghost xs" data-action="edit-employee" data-id="' + esc(e.id) + '">수정</button>'
           + '<button type="button" class="btn ghost xs" data-action="toggle-employee" data-id="' + esc(e.id) + '">' + (e.status === '퇴사' ? '재직 복귀' : '퇴사 처리') + '</button>'

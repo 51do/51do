@@ -271,6 +271,8 @@ a{color:var(--primary);}
 .t-etc{background:#475569;}
 
 .empty-inline{font-size:12px;color:var(--muted);text-align:center;padding:12px 8px 2px;}
+.mobile-quick{display:none;}
+@media (max-width:760px){.mobile-quick{display:flex;justify-content:flex-end;margin:0 0 8px;}}
 
 /* 신청 폼 / 내 내역 */
 .request-card .card-head{margin-bottom:12px;}
@@ -555,7 +557,8 @@ body.busy .busy-bar{width:72%;opacity:1;animation:busySlide 1.4s ease-in-out inf
 }
 @media (max-width:760px){
   .container{padding:14px 12px 46px;}
-  .topbar-inner{padding:10px 12px;gap:8px;}
+  .topbar-inner{padding:10px 12px;gap:8px;flex-wrap:wrap;}
+  .top-actions{flex:1 1 auto;justify-content:flex-end;}
   .brand-logo{width:36px;height:36px;border-radius:11px;font-size:15px;}
   .brand h1{font-size:16.5px;}
   .brand p{font-size:10.5px;}
@@ -567,7 +570,8 @@ body.busy .busy-bar{width:72%;opacity:1;animation:busySlide 1.4s ease-in-out inf
   .side-col{display:flex;}
   .cal-head h2{font-size:15.5px;}
   .month-label{font-size:14px;min-width:88px;}
-  .month-nav{gap:4px;}
+  .month-nav{gap:4px;flex-wrap:wrap;justify-content:flex-end;}
+  .month-picker{width:112px;font-size:11px;}
   .side-col .card{padding:16px 15px;}
   .admin-tabs{padding:4px;gap:2px;}
   .admin-tab{padding:8px 10px;font-size:12px;}
@@ -1167,9 +1171,9 @@ function updateHeader(){
     }
   }
   if(adminBtn){
-    adminBtn.textContent = app.admin ? '직원 화면으로' : '관리자 모드';
-    adminBtn.classList.toggle('dark', !app.admin);
-    adminBtn.classList.toggle('ghost', app.admin);
+    adminBtn.textContent = '관리자 모드';
+    adminBtn.classList.toggle('dark', true);
+    adminBtn.classList.toggle('hidden', app.admin);
   }
 }
 
@@ -1184,7 +1188,10 @@ function render(){
       + '<div class="empty-icon" style="margin:0 auto 10px;">!</div>'
       + '<h2 style="margin:0 0 6px;font-size:18px;">공유 달력에 연결하지 못했습니다</h2>'
       + '<p style="margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.6;">' + esc(app.connectionError) + '<br>인터넷 연결과 공유 링크(웹 앱 URL)를 확인한 뒤 다시 시도하세요.</p>'
+      + '<div class="btn-row" style="justify-content:center;">'
       + '<button type="button" class="btn primary" data-action="retry-load">다시 시도</button>'
+      + '<button type="button" class="btn ghost" data-action="disconnect-api">연결 해제하고 미리보기로 보기</button>'
+      + '</div>'
       + '</div>';
     return;
   }
@@ -1206,7 +1213,7 @@ function modeNoticeHTML(){
     return '<div class="live-note"><span class="live-dot"></span>공유 모드 · Google 스프레드시트와 동기화됨' + sync + '</div>';
   }
   return '<div class="mode-notice"><span><b>미리보기 모드</b> · 지금 화면은 이 브라우저에만 저장됩니다. 직원들과 공유하려면 <b>관리자 모드 → 설정</b>에서 Google 시트를 연결하세요.</span>'
-    + '<button type="button" class="btn ghost xs" data-action="admin-toggle">관리자 설정 열기</button></div>';
+    + (app.admin ? '' : '<button type="button" class="btn ghost xs" data-action="admin-toggle">관리자 설정 열기</button>') + '</div>';
 }
 
 function monthHeaderHTML(kind){
@@ -1234,7 +1241,7 @@ function legendHTML(){
     + '</div>';
 }
 
-function calendarHTML(ym){
+function calendarHTML(ym, highlightMine){
   const { y, m } = parseYMD(ym + '-01');
   const firstDow = new Date(y, m-1, 1).getDay();
   const dim = new Date(y, m, 0).getDate();
@@ -1273,7 +1280,7 @@ function calendarHTML(ym){
     const maxChips = 4;
     const chips = dayLeaves.slice(0, maxChips).map(function(l){
       const nm = empName(l);
-      const mine = l.employeeId === app.meId;
+      const mine = !!highlightMine && l.employeeId === app.meId;
       if(l.status === '승인'){
         return '<span class="chip approved t-' + typeSlug(l.type) + (mine ? ' mine' : '') + '" title="' + esc(nm + ' · ' + l.type + ' · 승인 완료' + (mine ? ' (내 휴무)' : '')) + '">'
           + '<span class="chip-name">' + esc(nm) + '</span><span class="chip-type">' + esc(l.type) + '</span><span class="chip-check">✓</span></span>';
@@ -1310,7 +1317,8 @@ function employeeViewHTML(){
     + '<section class="card calendar-card">'
     + monthHeaderHTML('employee')
     + legendHTML()
-    + calendarHTML(app.viewMonth)
+    + (active.length ? '<div class="mobile-quick"><button type="button" class="btn primary sm" data-action="scroll-request">휴무 신청하러 가기</button></div>' : '')
+    + calendarHTML(app.viewMonth, true)
     + emptyCalendarNote
     + '</section>'
     + '<aside class="side-col">'
@@ -1665,7 +1673,7 @@ function monthlyTabHTML(){
     + '<div><h2>월별 휴무 현황·집계</h2><p>주 6일 근무 기준 · 승인된 휴무만 집계합니다. (반차 0.5일)</p></div>'
     + '<button type="button" class="btn primary" data-action="download-csv">CSV 다운로드 (엑셀)</button>'
     + '</div>'
-    + '<section class="card calendar-card">' + monthHeaderHTML('admin') + legendHTML() + calendarHTML(app.viewMonth) + '</section>'
+    + '<section class="card calendar-card">' + monthHeaderHTML('admin') + legendHTML() + calendarHTML(app.viewMonth, false) + '</section>'
     + '<section class="card table-card">'
     + '<div class="card-head"><div><h2>직원별 월간 휴무 집계</h2><p>' + sum.y + '년 ' + sum.m + '월 · 월 총 ' + sum.dim + '일 기준 · 출근 일수 = 월 일수 - 사용 휴무 일수</p></div>'
     + '<span class="chip-note">승인 휴무 기준 · 반차 0.5일</span></div>'
@@ -1718,7 +1726,7 @@ function settingsTabHTML(){
     + '<h3>공유 백엔드 연결</h3>'
     + '<p class="card-desc">Google 스프레드시트 + Apps Script 웹 앱을 연결하면 직원들 폰과 사장님 화면이 같은 데이터를 실시간으로 공유합니다. 연결 전에는 이 브라우저에만 저장되는 미리보기 모드로 동작합니다.</p>'
     + '<div class="mode-detail">현재 상태: ' + (live ? '공유 모드 · Google 스프레드시트와 동기화 중' : '미리보기 모드 · 이 브라우저에만 저장') + '</div>'
-    + '<form id="apiConnectForm" autocomplete="off">'
+    + '<form id="apiConnectForm" autocomplete="off" novalidate>'
     + '<div class="field"><label for="apiUrlInput">Apps Script 웹 앱 URL (/exec)</label>'
     + '<input type="url" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" value="' + esc(app.apiUrl) + '"></div>'
     + '<div class="form-error" id="apiConnectError"></div>'
@@ -2259,6 +2267,13 @@ function confirmDisconnectApi(){
     confirmText: '미리보기로 전환',
     onConfirm: function(){
       try { localStorage.removeItem(STORAGE_KEYS.apiUrl); } catch(e){}
+      try {
+        const u = new URL(location.href);
+        if(u.searchParams.has('api')){
+          u.searchParams.delete('api');
+          history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+        }
+      } catch(e){}
       app.apiUrl = '';
       app.mode = 'preview';
       app.connectionError = '';
@@ -2512,6 +2527,13 @@ async function handleApiConnect(e){
     app.draft = { employeeId:'', type:'정기휴무', startDate:'', endDate:'', reason:'' };
     app.meId = '';
     try { localStorage.removeItem(STORAGE_KEYS.me); } catch(err){}
+    try {
+      const u = new URL(location.href);
+      if(u.searchParams.has('api')){
+        u.searchParams.set('api', url);
+        history.replaceState(null, '', u.pathname + '?' + u.searchParams.toString() + (u.hash || ''));
+      }
+    } catch(err){}
     afterDataLoaded();
     render();
     toast('공유 모드로 연결되었습니다. Google 스프레드시트와 동기화됩니다.', 'success');

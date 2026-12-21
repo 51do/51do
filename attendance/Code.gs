@@ -27,8 +27,15 @@ var LEAVE_HEADERS = [
   'reason', 'status', 'rejectReason', 'source', 'createdAt', 'decidedAt'
 ];
 
-var LEAVE_TYPES = ['정기휴무', '반차', '병가', '기타'];
+var LEAVE_TYPES = ['휴무', '반차', '병가', '기타'];
 var EMP_STATUSES = ['재직', '퇴사'];
+
+// 예전 시트/옛 화면에서 '정기휴무'로 저장·전송된 값은 '휴무'로 정규화합니다. (명칭 통일)
+function normalizeLeaveType_(type) {
+  var t = String(type == null ? '' : type).trim();
+  if (t === '정기휴무') return '휴무';
+  return t;
+}
 
 /* ============================ 진입점 ============================ */
 
@@ -149,7 +156,11 @@ function getEmployees_() {
 }
 
 function getLeaves_() {
-  return getRows_(SHEET_LEAVES, LEAVE_HEADERS);
+  var leaves = getRows_(SHEET_LEAVES, LEAVE_HEADERS);
+  for (var i = 0; i < leaves.length; i++) {
+    leaves[i].type = normalizeLeaveType_(leaves[i].type);
+  }
+  return leaves;
 }
 
 /* ============================ 직원 휴무 신청 ============================ */
@@ -425,7 +436,7 @@ function changePin_(data) {
 /* ============================ 검증 도우미 ============================ */
 
 function validateLeaveFields_(data) {
-  var type = String(data.type || '').trim();
+  var type = normalizeLeaveType_(data.type);
   if (LEAVE_TYPES.indexOf(type) < 0) return { ok: false, error: '휴무 유형을 선택하세요.' };
 
   var startDate = normDate_(data.startDate);

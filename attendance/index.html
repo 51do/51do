@@ -626,7 +626,7 @@ body.busy .busy-bar{width:72%;opacity:1;animation:busySlide 1.4s ease-in-out inf
   .day-num{font-size:11px;}
   .today-tag{font-size:7.5px;padding:0 3px;line-height:1.5;}
   .cal-chips{gap:2px;}
-  /* 모바일 배지: 이름(첫째 줄) + 유형 정기/반차/병가/기타(둘째 줄) 2줄 구성으로 좁은 칸에서도 잘리지 않게 */
+  /* 모바일 배지: 이름(첫째 줄) + 유형 휴무/반차/병가/기타(둘째 줄) 2줄 구성으로 좁은 칸에서도 잘리지 않게 */
   .cal-chips .chip{flex-direction:column;align-items:stretch;gap:0;padding:2px 1px;border-radius:4px;font-size:9px;line-height:1.15;text-align:center;}
   .cal-chips .chip .chip-name{display:block;flex:0 0 auto;min-width:0;overflow:hidden;text-overflow:clip;white-space:nowrap;font-size:9px;font-weight:800;letter-spacing:-.3px;line-height:1.2;}
   .cal-chips .chip .chip-type{display:none;}
@@ -764,7 +764,7 @@ body.busy .busy-bar{width:72%;opacity:1;animation:busySlide 1.4s ease-in-out inf
    ===================================================================== */
 
 const LEAVE_TYPES = [
-  { key:'정기휴무', weight:1,   slug:'regular' },
+  { key:'휴무',     weight:1,   slug:'regular' },
   { key:'반차',     weight:0.5, slug:'half'    },
   { key:'병가',     weight:1,   slug:'sick'    },
   { key:'기타',     weight:1,   slug:'etc'     }
@@ -799,7 +799,7 @@ const app = {
   admin: false,
   adminPin: '',
   adminTab: 'pending',
-  draft: { employeeId: '', type: '정기휴무', startDate: '', endDate: '', reason: '' },
+  draft: { employeeId: '', type: '휴무', startDate: '', endDate: '', reason: '' },
   lastSync: null,
   busy: false
 };
@@ -884,7 +884,7 @@ function empInitial(name){
 }
 function typeWeight(type){ return TYPE_MAP[type] ? TYPE_MAP[type].weight : 1; }
 function typeSlug(type){ return TYPE_MAP[type] ? TYPE_MAP[type].slug : 'etc'; }
-const TYPE_SHORT = { '정기휴무':'정기', '반차':'반차', '병가':'병가', '기타':'기타' };
+const TYPE_SHORT = { '휴무':'휴무', '반차':'반차', '병가':'병가', '기타':'기타' };
 function typeShort(type){ return TYPE_SHORT[type] || String(type || '휴').slice(0, 1); }
 function fmtDays(n){
   const v = Math.round(Number(n || 0) * 10) / 10;
@@ -903,10 +903,13 @@ function leaveRangeText(l){
   return fmtDateShort(l.startDate) + ' ~ ' + fmtDateShort(l.endDate) + ' (' + n + '일)';
 }
 function employeeById(id){ return app.employees.find(e => e.id === id) || null; }
-// 예전 데이터에 남아 있는 '연차'는 화면에서 '기타'로만 표시합니다. (연차 유형은 제거됨)
+// 예전 데이터에 남아 있는 '정기휴무'는 '휴무'로, '연차'는 '기타'로 정규화해 표시합니다.
 function normalizeLeaveType(l){
   if(!l) return l;
-  if(l.type === '연차') return Object.assign({}, l, { type:'기타' });
+  let type = l.type;
+  if(type === '정기휴무') type = '휴무';
+  else if(type === '연차') type = '기타';
+  if(type !== l.type) return Object.assign({}, l, { type: type });
   return l;
 }
 // 입사일(joinDate)은 사장님(관리자)에게만 내려주는 값입니다. 직원 화면용 데이터에서는 지웁니다.
@@ -1045,11 +1048,11 @@ function makeSamplePreview(){
       { id:'se_4', name:'최유진', store:'점빵스키', status:'재직', memo:'', joinDate:'', createdAt:created }
     ],
     leaves: [
-      { id:'sl_1', employeeId:'se_1', employeeName:'김민수', type:'정기휴무', startDate:day(5),  endDate:day(5),  reason:'정기 휴무', status:'승인', rejectReason:'', source:'관리자', createdAt:created, decidedAt:created },
+      { id:'sl_1', employeeId:'se_1', employeeName:'김민수', type:'휴무', startDate:day(5),  endDate:day(5),  reason:'개인 휴무', status:'승인', rejectReason:'', source:'관리자', createdAt:created, decidedAt:created },
       { id:'sl_2', employeeId:'se_2', employeeName:'박지영', type:'기타',     startDate:day(12), endDate:day(13), reason:'가족 행사', status:'승인', rejectReason:'', source:'직원',   createdAt:created, decidedAt:created },
       { id:'sl_3', employeeId:'se_3', employeeName:'이서준', type:'병가',     startDate:day(18), endDate:day(18), reason:'병원 진료', status:'승인', rejectReason:'', source:'직원',   createdAt:created, decidedAt:created },
-      { id:'sl_4', employeeId:'se_4', employeeName:'최유진', type:'정기휴무', startDate:day(25), endDate:day(25), reason:'', status:'승인', rejectReason:'', source:'관리자', createdAt:created, decidedAt:created },
-      { id:'sl_5', employeeId:'se_1', employeeName:'김민수', type:'정기휴무', startDate:day(26), endDate:day(26), reason:'개인 일정', status:'대기', rejectReason:'', source:'직원',   createdAt:created, decidedAt:'' },
+      { id:'sl_4', employeeId:'se_4', employeeName:'최유진', type:'휴무', startDate:day(25), endDate:day(25), reason:'', status:'승인', rejectReason:'', source:'관리자', createdAt:created, decidedAt:created },
+      { id:'sl_5', employeeId:'se_1', employeeName:'김민수', type:'휴무', startDate:day(26), endDate:day(26), reason:'개인 일정', status:'대기', rejectReason:'', source:'직원',   createdAt:created, decidedAt:'' },
       { id:'sl_6', employeeId:'se_2', employeeName:'박지영', type:'반차',     startDate:day(21), endDate:day(21), reason:'오후 병원 진료', status:'대기', rejectReason:'', source:'직원',   createdAt:created, decidedAt:'' },
       { id:'sl_7', employeeId:'se_3', employeeName:'이서준', type:'기타',     startDate:day(28), endDate:day(29), reason:'여행', status:'대기', rejectReason:'', source:'직원',   createdAt:created, decidedAt:'' }
     ]
@@ -1407,8 +1410,8 @@ function monthHeaderHTML(kind){
 
 function legendHTML(){
   return '<div class="legend">'
-    + '<span class="legend-item"><span class="chip approved t-regular"><span class="chip-name">김민수</span><span class="chip-type">정기휴무</span><span class="chip-check">✓</span></span><span>승인 완료</span></span>'
-    + '<span class="legend-item"><span class="chip pending"><span class="chip-name">박지영</span><span class="chip-type">정기휴무</span><span class="pending-tag">대기</span></span><span>승인 대기</span></span>'
+    + '<span class="legend-item"><span class="chip approved t-regular"><span class="chip-name">김민수</span><span class="chip-type">휴무</span><span class="chip-check">✓</span></span><span>승인 완료</span></span>'
+    + '<span class="legend-item"><span class="chip pending"><span class="chip-name">박지영</span><span class="chip-type">휴무</span><span class="pending-tag">대기</span></span><span>승인 대기</span></span>'
     + '<span class="legend-hint">승인 완료는 진한 색 배지, 승인 대기는 점선 배지로 구분됩니다.</span>'
     + '</div>';
 }
@@ -1736,7 +1739,7 @@ function summaryForMonth(ym){
     return app.leaves.some(l => l.employeeId === e.id && l.status === '승인' && leaveDateList(l).some(d => d.indexOf(prefix) === 0));
   }));
   const rows = emps.map(function(emp){
-    const bd = { '정기휴무':0, '반차':0, '병가':0, '기타':0 };
+    const bd = { '휴무':0, '반차':0, '병가':0, '기타':0 };
     let used = 0;
     let pendingCount = 0;
     app.leaves.filter(l => l.employeeId === emp.id).forEach(function(l){
@@ -1760,11 +1763,11 @@ function summaryTableHTML(sum){
   if(!sum.rows.length){
     return '<div class="empty-state inner"><h3>등록된 직원이 없습니다</h3><p>직원 관리 탭에서 직원을 추가하세요.</p></div>';
   }
-  const totals = { used:0, work:0, '정기휴무':0, '반차':0, '병가':0, '기타':0 };
+  const totals = { used:0, work:0, '휴무':0, '반차':0, '병가':0, '기타':0 };
   sum.rows.forEach(function(r){
     totals.used += r.used;
     totals.work += r.workDays;
-    ['정기휴무','반차','병가','기타'].forEach(function(k){ totals[k] += r.bd[k] || 0; });
+    ['휴무','반차','병가','기타'].forEach(function(k){ totals[k] += r.bd[k] || 0; });
   });
   const rowsHtml = sum.rows.map(function(r){
     return '<tr>'
@@ -1772,7 +1775,7 @@ function summaryTableHTML(sum){
       + (r.pendingCount ? '<div class="mini-note amber">승인 대기 ' + r.pendingCount + '건</div>' : '') + '</td>'
       + '<td class="sum-cell sum-main" data-label="사용 휴무 일수">' + fmtDays(r.used) + '</td>'
       + '<td class="sum-cell sum-main" data-label="출근 일수" title="월 ' + sum.dim + '일 - 휴무 ' + fmtDays(r.used) + '">' + fmtDays(r.workDays) + '</td>'
-      + '<td class="sum-cell" data-label="정기휴무">' + (r.bd['정기휴무'] ? fmtDays(r.bd['정기휴무']) : '—') + '</td>'
+      + '<td class="sum-cell" data-label="휴무">' + (r.bd['휴무'] ? fmtDays(r.bd['휴무']) : '—') + '</td>'
       + '<td class="sum-cell" data-label="반차">' + (r.bd['반차'] ? fmtDays(r.bd['반차']) : '—') + '</td>'
       + '<td class="sum-cell" data-label="병가">' + (r.bd['병가'] ? fmtDays(r.bd['병가']) : '—') + '</td>'
       + '<td class="sum-cell" data-label="기타">' + (r.bd['기타'] ? fmtDays(r.bd['기타']) : '—') + '</td>'
@@ -1785,7 +1788,7 @@ function summaryTableHTML(sum){
     + '<th>직원명</th>'
     + '<th class="sum-col">사용 휴무 일수</th>'
     + '<th class="sum-col">출근 일수<span class="th-sub">(월 일수 − 휴무)</span></th>'
-    + '<th class="sum-col">정기휴무</th>'
+    + '<th class="sum-col">휴무</th>'
     + '<th class="sum-col">반차</th>'
     + '<th class="sum-col">병가</th>'
     + '<th class="sum-col">기타</th>'
@@ -1796,7 +1799,7 @@ function summaryTableHTML(sum){
     + '<td>합계 (' + sum.rows.length + '명)</td>'
     + '<td class="sum-cell" data-label="사용 휴무 일수">' + fmtDays(totals.used) + '</td>'
     + '<td class="sum-cell" data-label="출근 일수">' + fmtDays(totals.work) + '</td>'
-    + '<td class="sum-cell" data-label="정기휴무">' + (totals['정기휴무'] ? fmtDays(totals['정기휴무']) : '—') + '</td>'
+    + '<td class="sum-cell" data-label="휴무">' + (totals['휴무'] ? fmtDays(totals['휴무']) : '—') + '</td>'
     + '<td class="sum-cell" data-label="반차">' + (totals['반차'] ? fmtDays(totals['반차']) : '—') + '</td>'
     + '<td class="sum-cell" data-label="병가">' + (totals['병가'] ? fmtDays(totals['병가']) : '—') + '</td>'
     + '<td class="sum-cell" data-label="기타">' + (totals['기타'] ? fmtDays(totals['기타']) : '—') + '</td>'
@@ -1973,16 +1976,16 @@ function downloadCSV(){
   rows.push(['기준: 주 6일 근무 · 월 총 일수 ' + sum.dim + '일 · 승인된 휴무만 집계(반차 0.5일)']);
   rows.push([]);
   rows.push(['[직원별 월간 휴무 집계]']);
-  rows.push(['직원명','매장','입사일','사용 휴무 일수','출근 일수(월 ' + sum.dim + '일 기준)','정기휴무','반차','병가','기타','재직 상태']);
-  const totals = { used:0, work:0, '정기휴무':0, '반차':0, '병가':0, '기타':0 };
+  rows.push(['직원명','매장','입사일','사용 휴무 일수','출근 일수(월 ' + sum.dim + '일 기준)','휴무','반차','병가','기타','재직 상태']);
+  const totals = { used:0, work:0, '휴무':0, '반차':0, '병가':0, '기타':0 };
   sum.rows.forEach(function(r){
     totals.used += r.used;
     totals.work += r.workDays;
-    ['정기휴무','반차','병가','기타'].forEach(function(k){ totals[k] += r.bd[k] || 0; });
+    ['휴무','반차','병가','기타'].forEach(function(k){ totals[k] += r.bd[k] || 0; });
     rows.push([
       r.emp.name, r.emp.store || '점빵스키', r.emp.joinDate || '',
       numCell(r.used), numCell(r.workDays),
-      numCell(r.bd['정기휴무']), numCell(r.bd['반차']), numCell(r.bd['병가']), numCell(r.bd['기타']),
+      numCell(r.bd['휴무']), numCell(r.bd['반차']), numCell(r.bd['병가']), numCell(r.bd['기타']),
       r.emp.status || '재직'
     ]);
   });
@@ -1990,7 +1993,7 @@ function downloadCSV(){
     rows.push([
       '합계 (' + sum.rows.length + '명)', '', '',
       numCell(totals.used), numCell(totals.work),
-      numCell(totals['정기휴무']), numCell(totals['반차']), numCell(totals['병가']), numCell(totals['기타']),
+      numCell(totals['휴무']), numCell(totals['반차']), numCell(totals['병가']), numCell(totals['기타']),
       ''
     ]);
   }
@@ -2131,7 +2134,7 @@ function openAdminLeaveModal(prefillDate){
     + '<input type="date" id="admLeaveDate" value="' + date + '" required></div>'
     + '</div>'
     + '<div class="field"><label for="admLeaveReason">사유/메모 <span class="label-note">선택</span></label>'
-    + '<input type="text" id="admLeaveReason" maxlength="300" placeholder="예: 정기 휴무"></div>'
+    + '<input type="text" id="admLeaveReason" maxlength="300" placeholder="예: 개인 휴무"></div>'
     + '<div id="admLeaveConflict"></div>'
     + '<div class="form-error" id="adminLeaveFormError"></div>'
     + '<div class="modal-inline-foot">'
@@ -2174,7 +2177,7 @@ function readAdminLeaveForm(){
   const date = dt ? dt.value : '';
   return {
     employeeId: emp ? emp.value : '',
-    type: type ? type.value : '정기휴무',
+    type: type ? type.value : '휴무',
     startDate: date,
     endDate: date
   };
@@ -2658,7 +2661,7 @@ async function handleApiConnect(e){
     app.connectionError = '';
     app.loading = false;
     app.sample = false;
-    app.draft = { employeeId:'', type:'정기휴무', startDate:'', endDate:'', reason:'' };
+    app.draft = { employeeId:'', type:'휴무', startDate:'', endDate:'', reason:'' };
     app.meId = '';
     try { localStorage.removeItem(STORAGE_KEYS.me); } catch(err){}
     try {

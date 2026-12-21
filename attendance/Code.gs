@@ -20,13 +20,14 @@ var SHEET_LEAVES = '휴무신청';
 var PROP_PIN = 'ADMIN_PIN';
 var DEFAULT_PIN = '0000';
 
-var EMP_HEADERS = ['id', 'name', 'store', 'status', 'memo', 'createdAt'];
+// joinDate(입사일)는 맨 뒤에 추가합니다. 기존 시트(6개 열)에 그대로 이어 붙일 수 있어 데이터가 밀리지 않습니다.
+var EMP_HEADERS = ['id', 'name', 'store', 'status', 'memo', 'createdAt', 'joinDate'];
 var LEAVE_HEADERS = [
   'id', 'employeeId', 'employeeName', 'type', 'startDate', 'endDate',
   'reason', 'status', 'rejectReason', 'source', 'createdAt', 'decidedAt'
 ];
 
-var LEAVE_TYPES = ['정기휴무', '연차', '반차', '병가', '기타'];
+var LEAVE_TYPES = ['정기휴무', '반차', '병가', '기타'];
 var EMP_STATUSES = ['재직', '퇴사'];
 
 /* ============================ 진입점 ============================ */
@@ -87,7 +88,7 @@ function handleRequest_(action, data) {
       case 'ping':
         return { ok: true, app: '점빵 공유달력', time: nowStr_() };
       case 'bootstrap':
-        return bootstrap_();
+        return bootstrap_(data || {});
       case 'requestLeave':
         return requestLeave_(data || {});
       case 'cancelLeave':
@@ -120,10 +121,22 @@ function handleRequest_(action, data) {
 
 /* ============================ 읽기 ============================ */
 
-function bootstrap_() {
+function bootstrap_(data) {
+  // 입사일(joinDate)은 사장님(관리자 PIN 인증)에게만 내려줍니다.
+  var isAdmin = verifyPin_(data && data.pin);
+  var employees = getEmployees_();
+  if (!isAdmin) {
+    employees = employees.map(function (e) {
+      var copy = {};
+      for (var k in e) {
+        if (k !== 'joinDate') copy[k] = e[k];
+      }
+      return copy;
+    });
+  }
   return {
     ok: true,
-    employees: getEmployees_(),
+    employees: employees,
     leaves: getLeaves_(),
     pinIsDefault: pinIsDefault_(),
     serverTime: nowStr_(),
@@ -284,13 +297,16 @@ function addEmployee_(data) {
     if (store.length > 40) return { ok: false, error: '매장명은 40자 이내로 입력하세요.' };
     var status = EMP_STATUSES.indexOf(String(data.status || '')) >= 0 ? String(data.status) : '재직';
     var memo = String(data.memo || '').trim().slice(0, 200);
+    var joinRaw = String(data.joinDate || '').trim();
+    var joinDate = normJoinDate_(joinRaw);
+    if (joinRaw && !joinDate) return { ok: false, error: '입사일은 YYYY-MM-DD 형식으로 입력하세요.' };
     var employees = getEmployees_();
     if (employees.some(function (e) { return e.name === name; })) {
       return { ok: false, error: '같은 이름의 직원이 이미 있습니다.' };
     }
     var id = newId_('e');
     appendRow_(SHEET_EMPLOYEES, EMP_HEADERS, {
-      id: id, name: name, store: store, status: status, memo: memo, createdAt: nowStr_()
+      id: id, name: name, store: store, status: status, memo: memo, createdAt: nowStr_(), joinDate: joinDate
     });
     return { ok: true, id: id };
   });
@@ -314,12 +330,16 @@ function updateEmployee_(data) {
     if (store.length > 40) return { ok: false, error: '매장명은 40자 이내로 입력하세요.' };
     var status = data.status !== undefined && EMP_STATUSES.indexOf(String(data.status)) >= 0 ? String(data.status) : (emp.status || '재직');
     var memo = data.memo !== undefined ? String(data.memo || '').trim().slice(0, 200) : (emp.memo || '');
+    var joinRaw = data.joinDate !== undefined ? String(data.joinDate || '').trim() : String(emp.joinDate || '').trim();
+    var joinDate = normJoinDate_(joinRaw);
+    if (joinRaw && !joinDate) return { ok: false, error: '입사일은 YYYY-MM-DD 형식으로 입력하세요.' };
     var oldName = emp.name;
 
     emp.name = name;
     emp.store = store;
     emp.status = status;
     emp.memo = memo;
+    emp.joinDate = joinDate;
     updateRow_(info.sheet, info.sheet.getRange(2, 1, Math.max(info.sheet.getLastRow() - 1, 1), 1).getValues(), emp, EMP_HEADERS);
 
     // 휴무신청 시트의 이름 스냅샷도 함께 갱신합니다.
@@ -446,6 +466,12 @@ function normDate_(s) {
   return t;
 }
 
+function normJoinDate_(value) {
+  var t = String(value || '').trim();
+  if (!t) return '';
+  return normDate_(t);
+}
+
 function daysBetween_(startDate, endDate) {
   var a = dateToUtc_(startDate);
   var b = dateToUtc_(endDate);
@@ -486,8 +512,41 @@ function ensureSheet_(name, headers) {
         sh.setColumnWidth(c, c === 1 ? 110 : 150);
       }
     } catch (err) { /* 너비 조정 실패는 무시 */ }
+  } else {
+    // 기존 시트에 뒤에 새 열(joinDate)이 생겼어도 데이터가 밀리지 않게 빈 헤더 칸만 채웁니다.
+    ensureHeaders_(sh, headers);
   }
   return { sheet: sh };
+}
+
+function ensureHeaders_(sh, headers) {
+  var cur = sh.getRange(1, 1, 1, headers.length).getValues()[0];
+  var next = [];
+  var changed = false;
+  for (var i = 0; i < headers.length; i++) {
+    var v = String(cur[i] === null || cur[i] === undefined ? '' : cur[i]).trim();
+    if (v === '') {
+      next.push(headers[i]);
+      changed = true;
+    } else {
+      next.push(v);
+    }
+  }
+  if (!changed) return;
+  sh.getRange(1, 1, 1, headers.length).setValues([next]);
+  sh.getRange(1, 1, 1, headers.length)
+    .setFontWeight('bold')
+    .setBackground('#e2e8f0');
+  try {
+    for (var c = 0; c < headers.length; c++) {
+      var cv = String(cur[c] === null || cur[c] === undefined ? '' : cur[c]).trim();
+      if (cv === '') {
+        sh.getRange(1, c + 1, Math.max(sh.getMaxRows(), 2), 1).setNumberFormat('@');
+        sh.setColumnWidth(c + 1, 150);
+      }
+    }
+  } catch (err) { /* 서식 조정 실패는 무시 */ }
+  try { sh.setFrozenRows(1); } catch (err2) { /* 무시 */ }
 }
 
 function getRows_(name, headers) {
@@ -506,7 +565,7 @@ function getRows_(name, headers) {
       var h = headers[c];
       var v = row[c];
       if (v instanceof Date) {
-        v = Utilities.formatDate(v, tz, h === 'startDate' || h === 'endDate' ? 'yyyy-MM-dd' : 'yyyy-MM-dd HH:mm:ss');
+        v = Utilities.formatDate(v, tz, (h === 'startDate' || h === 'endDate' || h === 'joinDate') ? 'yyyy-MM-dd' : 'yyyy-MM-dd HH:mm:ss');
       }
       obj[h] = (v === null || v === undefined) ? '' : String(v).trim();
     }

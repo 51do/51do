@@ -253,6 +253,7 @@ a{color:var(--primary);}
 .chip .chip-name{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;}
 .chip .chip-type{flex:0 0 auto;opacity:.92;font-weight:650;font-size:9.5px;}
 .chip .chip-type-m{display:none;}
+.chip .chip-sub{display:contents;}
 .chip .chip-check{flex:0 0 auto;font-size:9px;font-weight:900;}
 .chip.approved{color:#fff;border:1px solid transparent;box-shadow:0 1px 2px rgba(15,23,42,.12);}
 .chip.approved.mine{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #0f172a;}
@@ -620,17 +621,20 @@ body.busy .busy-bar{width:72%;opacity:1;animation:busySlide 1.4s ease-in-out inf
   .cal-scroll{overflow-x:visible;padding:0;margin:0;}
   .cal-grid{min-width:0;width:100%;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;}
   .cal-dow{font-size:10.5px;padding:2px 0 1px;letter-spacing:0;}
-  .cal-cell{min-height:78px;border-radius:8px;padding:3px 2px 4px;gap:2px;}
+  .cal-cell{min-height:78px;border-radius:8px;padding:3px 1.5px 4px;gap:2px;}
   .cal-day-head{padding:0 1px;min-height:15px;gap:1px;}
   .day-num{font-size:11px;}
   .today-tag{font-size:7.5px;padding:0 3px;line-height:1.5;}
   .cal-chips{gap:2px;}
-  .chip{padding:1.5px 2px;border-radius:4px;font-size:9px;gap:1px;line-height:1.25;}
-  .chip .chip-name{flex:0 1 auto;min-width:0;}
-  .chip .chip-type{display:none;}
-  .chip .chip-check,.chip .pending-tag{display:none;}
-  .chip .chip-type-m{display:inline-block;flex:0 0 auto;font-size:8px;font-weight:800;opacity:.9;}
-  .chip.pending{border-width:1px;padding:1px 2px;}
+  /* 모바일 배지: 이름(첫째 줄) + 유형 정기/반차/병가/기타(둘째 줄) 2줄 구성으로 좁은 칸에서도 잘리지 않게 */
+  .cal-chips .chip{flex-direction:column;align-items:stretch;gap:0;padding:2px 1px;border-radius:4px;font-size:9px;line-height:1.15;text-align:center;}
+  .cal-chips .chip .chip-name{display:block;flex:0 0 auto;min-width:0;overflow:hidden;text-overflow:clip;white-space:nowrap;font-size:9px;font-weight:800;letter-spacing:-.3px;line-height:1.2;}
+  .cal-chips .chip .chip-type{display:none;}
+  .cal-chips .chip .chip-check{display:none;}
+  .cal-chips .chip .chip-sub{display:flex;justify-content:center;align-items:center;gap:1px;min-width:0;max-width:100%;line-height:1.2;}
+  .cal-chips .chip .chip-type-m{display:inline-block;flex:0 0 auto;font-size:7.5px;font-weight:700;opacity:.95;letter-spacing:-.1px;white-space:nowrap;}
+  .cal-chips .chip .pending-tag{display:inline-block;flex:0 0 auto;background:#fde68a;color:#78350f;padding:0 1.5px;border-radius:2px;font-size:6.5px;font-weight:800;line-height:1.35;}
+  .cal-chips .chip.pending{border-width:1px;padding:1px 1px;}
   .chip-overflow{font-size:8.5px;padding-left:0;text-align:center;}
 
   /* 신청 폼 */
@@ -721,6 +725,10 @@ body.busy .busy-bar{width:72%;opacity:1;animation:busySlide 1.4s ease-in-out inf
   .container{padding-left:8px;padding-right:8px;}
   .calendar-card{padding:10px 8px;}
   .month-nav .month-picker{width:102px;font-size:10px;}
+  .cal-chips .chip{padding:1.5px 1px;}
+  .cal-chips .chip .chip-name{font-size:8.5px;letter-spacing:-.4px;}
+  .cal-chips .chip .chip-type-m{font-size:7px;}
+  .cal-chips .chip .pending-tag{font-size:6px;padding:0 1px;}
 }
 </style>
 </head>
@@ -876,7 +884,7 @@ function empInitial(name){
 }
 function typeWeight(type){ return TYPE_MAP[type] ? TYPE_MAP[type].weight : 1; }
 function typeSlug(type){ return TYPE_MAP[type] ? TYPE_MAP[type].slug : 'etc'; }
-const TYPE_SHORT = { '정기휴무':'정', '반차':'반', '병가':'병', '기타':'기' };
+const TYPE_SHORT = { '정기휴무':'정기', '반차':'반차', '병가':'병가', '기타':'기타' };
 function typeShort(type){ return TYPE_SHORT[type] || String(type || '휴').slice(0, 1); }
 function fmtDays(n){
   const v = Math.round(Number(n || 0) * 10) / 10;
@@ -1445,13 +1453,13 @@ function calendarHTML(ym, highlightMine){
     const chips = dayLeaves.slice(0, maxChips).map(function(l){
       const nm = empName(l);
       const mine = !!highlightMine && l.employeeId === app.meId;
-      const shortType = '<span class="chip-type-m" aria-hidden="true">' + esc(typeShort(l.type)) + '</span>';
+      const typeM = '<span class="chip-type-m" aria-hidden="true">' + esc(typeShort(l.type)) + '</span>';
       if(l.status === '승인'){
         return '<span class="chip approved t-' + typeSlug(l.type) + (mine ? ' mine' : '') + '" title="' + esc(nm + ' · ' + l.type + ' · 승인 완료' + (mine ? ' (내 휴무)' : '')) + '">'
-          + '<span class="chip-name">' + esc(nm) + '</span><span class="chip-type">' + esc(l.type) + '</span>' + shortType + '<span class="chip-check">✓</span></span>';
+          + '<span class="chip-name">' + esc(nm) + '</span><span class="chip-type">' + esc(l.type) + '</span><span class="chip-sub">' + typeM + '</span><span class="chip-check">✓</span></span>';
       }
       return '<span class="chip pending' + (mine ? ' mine' : '') + '" title="' + esc(nm + ' · ' + l.type + ' · 승인 대기' + (mine ? ' (내 휴무)' : '')) + '">'
-        + '<span class="chip-name">' + esc(nm) + '</span><span class="chip-type">' + esc(l.type) + '</span>' + shortType + '<span class="pending-tag">대기</span></span>';
+        + '<span class="chip-name">' + esc(nm) + '</span><span class="chip-type">' + esc(l.type) + '</span><span class="chip-sub">' + typeM + '<span class="pending-tag">대기</span></span></span>';
     }).join('');
     const more = dayLeaves.length > maxChips ? '<span class="chip-overflow" aria-label="' + (dayLeaves.length - maxChips) + '건 더보기"><span class="hide-mob">+' + (dayLeaves.length - maxChips) + '건 더보기</span><span class="show-mob">+' + (dayLeaves.length - maxChips) + '</span></span>' : '';
 
@@ -1513,7 +1521,6 @@ function requestEmptyHTML(){
 function requestFormHTML(active){
   const d = app.draft;
   const selId = active.some(e => e.id === d.employeeId) ? d.employeeId : '';
-  const isHalf = d.type === '반차';
   return '<form id="requestForm" autocomplete="off">'
     + '<div class="field"><label for="reqEmployee">신청자 (본인) <span class="req-star">*</span></label>'
     + '<select id="reqEmployee" data-field="employeeId" required>'
@@ -1526,12 +1533,8 @@ function requestFormHTML(active){
     + '<select id="reqType" data-field="type">'
     + LEAVE_TYPES.map(function(t){ return '<option value="' + t.key + '"' + (d.type === t.key ? ' selected' : '') + '>' + t.key + '</option>'; }).join('')
     + '</select></div>'
-    + '<div class="form-row date-row">'
-    + '<div class="field"><label for="reqStart">시작일 <span class="req-star">*</span></label>'
-    + '<input type="date" id="reqStart" data-field="startDate" value="' + esc(d.startDate) + '" required></div>'
-    + '<div class="field"><label for="reqEnd" id="reqEndLabel">종료일' + (isHalf ? ' <span class="label-note">반차는 하루만</span>' : '') + '</label>'
-    + '<input type="date" id="reqEnd" data-field="endDate" value="' + esc(d.endDate) + '"' + (isHalf ? ' disabled' : '') + '></div>'
-    + '</div>'
+    + '<div class="field"><label for="reqDate">날짜 <span class="req-star">*</span></label>'
+    + '<input type="date" id="reqDate" data-field="date" value="' + esc(d.startDate) + '" required></div>'
     + '<div class="field"><label for="reqReason">사유 <span class="label-note">선택</span></label>'
     + '<input type="text" id="reqReason" data-field="reason" maxlength="300" placeholder="예: 병원 진료, 가족 행사" value="' + esc(d.reason) + '"></div>'
     + '<div id="conflictNotice">' + conflictNoticeHTML() + '</div>'
@@ -1578,15 +1581,11 @@ function conflictListHTML(groups){
 
 function conflictNoticeHTML(){
   const d = app.draft;
-  if(!d.startDate) return '<div class="conflict-box neutral">날짜를 선택하면 같은 날 이미 승인된 다른 직원의 휴무를 바로 알려드립니다.</div>';
-  const start = d.startDate;
-  const end = d.type === '반차' ? start : (d.endDate || start);
-  if(!isValidDate(start) || !isValidDate(end)) return '<div class="conflict-box danger">날짜를 올바르게 입력하세요.</div>';
-  if(end < start) return '<div class="conflict-box danger">종료일은 시작일보다 빠를 수 없습니다.</div>';
-  const range = expandRange(start, end);
-  if(range.length > 62) return '<div class="conflict-box danger">휴무 기간은 최대 62일까지 신청할 수 있습니다.</div>';
+  const date = d.startDate || '';
+  if(!date) return '<div class="conflict-box neutral">날짜를 선택하면 같은 날 이미 승인된 다른 직원의 휴무를 바로 알려드립니다.</div>';
+  if(!isValidDate(date)) return '<div class="conflict-box danger">날짜를 올바르게 입력하세요.</div>';
 
-  const info = conflictsForRange(start, end, d.employeeId);
+  const info = conflictsForRange(date, date, d.employeeId);
   let html = '';
   if(info.mine.length){
     html += '<div class="conflict-box danger"><div class="conflict-title">이미 신청·승인된 본인 휴무와 겹칩니다</div>' + conflictListHTML(groupConflictEntries(info.mine)) + '</div>';
@@ -1602,7 +1601,7 @@ function conflictNoticeHTML(){
   }
   if(!html){
     html = '<div class="conflict-box ok"><div class="conflict-title">겹치는 휴무가 없습니다</div>'
-      + (range.length > 1 ? fmtDateShort(start) + ' ~ ' + fmtDateShort(end) + ' · 총 ' + range.length + '일' : fmtDateShort(start) + ' · 신청 가능')
+      + fmtDateShort(date) + ' · 신청 가능'
       + (d.type === '반차' ? ' · 반차(0.5일)' : '')
       + '</div>';
   }
@@ -2128,11 +2127,9 @@ function openAdminLeaveModal(prefillDate){
     + '<div class="form-row">'
     + '<div class="field"><label for="admLeaveType">휴무 유형</label>'
     + '<select id="admLeaveType">' + LEAVE_TYPES.map(function(t){ return '<option value="' + t.key + '">' + t.key + '</option>'; }).join('') + '</select></div>'
-    + '<div class="field"><label for="admLeaveStart">시작일 <span class="req-star">*</span></label>'
-    + '<input type="date" id="admLeaveStart" value="' + date + '" required></div>'
+    + '<div class="field"><label for="admLeaveDate">날짜 <span class="req-star">*</span></label>'
+    + '<input type="date" id="admLeaveDate" value="' + date + '" required></div>'
     + '</div>'
-    + '<div class="field"><label for="admLeaveEnd" id="admLeaveEndLabel">종료일</label>'
-    + '<input type="date" id="admLeaveEnd" value="' + date + '"></div>'
     + '<div class="field"><label for="admLeaveReason">사유/메모 <span class="label-note">선택</span></label>'
     + '<input type="text" id="admLeaveReason" maxlength="300" placeholder="예: 정기 휴무"></div>'
     + '<div id="admLeaveConflict"></div>'
@@ -2146,13 +2143,10 @@ function openAdminLeaveModal(prefillDate){
 }
 
 function adminConflictNoticeHTML(d){
-  const start = d.startDate || '';
-  const end = d.type === '반차' ? start : (d.endDate || start);
-  if(!start) return '';
-  if(!isValidDate(start) || !isValidDate(end)) return '<div class="conflict-box danger">날짜를 올바르게 입력하세요.</div>';
-  if(end < start) return '<div class="conflict-box danger">종료일은 시작일보다 빠를 수 없습니다.</div>';
-  const range = expandRange(start, end);
-  if(range.length > 62) return '<div class="conflict-box danger">휴무 기간은 최대 62일까지 등록할 수 있습니다.</div>';
+  const date = d.startDate || '';
+  if(!date) return '';
+  if(!isValidDate(date)) return '<div class="conflict-box danger">날짜를 올바르게 입력하세요.</div>';
+  const start = date, end = date;
   let html = '';
   const selfConflict = app.leaves.find(function(l){
     return l.employeeId === d.employeeId && (l.status === '대기' || l.status === '승인') && String(l.startDate || '') <= end && start <= String(l.endDate || '');
@@ -2167,7 +2161,7 @@ function adminConflictNoticeHTML(d){
   }
   if(!html){
     html = '<div class="conflict-box ok"><div class="conflict-title">중복 없이 등록할 수 있습니다</div>'
-      + (start === end ? fmtDateShort(start) : fmtDateShort(start) + ' ~ ' + fmtDateShort(end) + ' · ' + range.length + '일')
+      + fmtDateShort(date)
       + (d.type === '반차' ? ' · 반차(0.5일)' : '') + '</div>';
   }
   return html;
@@ -2176,32 +2170,17 @@ function adminConflictNoticeHTML(d){
 function readAdminLeaveForm(){
   const emp = document.getElementById('admLeaveEmp');
   const type = document.getElementById('admLeaveType');
-  const s = document.getElementById('admLeaveStart');
-  const e = document.getElementById('admLeaveEnd');
+  const dt = document.getElementById('admLeaveDate');
+  const date = dt ? dt.value : '';
   return {
     employeeId: emp ? emp.value : '',
     type: type ? type.value : '정기휴무',
-    startDate: s ? s.value : '',
-    endDate: e && !e.disabled ? e.value : (s ? s.value : '')
+    startDate: date,
+    endDate: date
   };
 }
 
-function syncAdminLeaveForm(changedField){
-  const typeEl = document.getElementById('admLeaveType');
-  const sEl = document.getElementById('admLeaveStart');
-  const eEl = document.getElementById('admLeaveEnd');
-  if(!typeEl || !sEl || !eEl) return;
-  if(typeEl.value === '반차'){
-    eEl.value = sEl.value;
-    eEl.disabled = true;
-  } else {
-    eEl.disabled = false;
-    if(changedField === 'start' || !eEl.value || (sEl.value && eEl.value < sEl.value)){
-      eEl.value = sEl.value;
-    }
-  }
-  const label = document.getElementById('admLeaveEndLabel');
-  if(label) label.innerHTML = '종료일' + (typeEl.value === '반차' ? ' <span class="label-note">반차는 하루만</span>' : '');
+function syncAdminLeaveForm(){
   const box = document.getElementById('admLeaveConflict');
   if(box) box.innerHTML = adminConflictNoticeHTML(readAdminLeaveForm());
 }
@@ -2491,7 +2470,7 @@ function scrollToRequest(){
     const sel = document.getElementById('reqEmployee');
     if(sel && !sel.value){ sel.focus(); }
     else {
-      const s = document.getElementById('reqStart');
+      const s = document.getElementById('reqDate');
       if(s) s.focus();
     }
   }, 350);
@@ -2500,24 +2479,15 @@ function scrollToRequest(){
 function syncDraftFromForm(){
   const emp = document.getElementById('reqEmployee');
   const type = document.getElementById('reqType');
-  const s = document.getElementById('reqStart');
-  const e = document.getElementById('reqEnd');
+  const dt = document.getElementById('reqDate');
   const r = document.getElementById('reqReason');
   if(emp) app.draft.employeeId = emp.value;
   if(type) app.draft.type = type.value;
-  if(s) app.draft.startDate = s.value;
-  if(e) app.draft.endDate = e.value;
+  if(dt){ app.draft.startDate = dt.value; app.draft.endDate = dt.value; }
   if(r) app.draft.reason = r.value;
 }
 
 function updateRequestDynamic(){
-  const end = document.getElementById('reqEnd');
-  if(end){
-    end.value = app.draft.endDate || '';
-    end.disabled = app.draft.type === '반차';
-  }
-  const label = document.getElementById('reqEndLabel');
-  if(label) label.innerHTML = '종료일' + (app.draft.type === '반차' ? ' <span class="label-note">반차는 하루만</span>' : '');
   const box = document.getElementById('conflictNotice');
   if(box) box.innerHTML = conflictNoticeHTML();
 }
@@ -2530,17 +2500,12 @@ async function handleRequestSubmit(e){
   if(!d.employeeId){ toast('먼저 본인 이름을 선택하세요.', 'error'); return; }
   const active = activeEmployees().find(x => x.id === d.employeeId);
   if(!active){ toast('신청자 이름을 다시 선택하세요.', 'error'); return; }
-  if(!isValidDate(d.startDate)){ toast('휴무 시작일을 선택하세요.', 'error'); return; }
-  let end = d.endDate || d.startDate;
-  if(d.type === '반차') end = d.startDate;
-  if(!isValidDate(end)){ toast('휴무 종료일을 올바르게 선택하세요.', 'error'); return; }
-  if(end < d.startDate){ toast('종료일은 시작일보다 빠를 수 없습니다.', 'error'); return; }
-  if(expandRange(d.startDate, end).length > 62){ toast('휴무 기간은 최대 62일까지 신청할 수 있습니다.', 'error'); return; }
-  if(d.type === '반차' && d.startDate !== end){ toast('반차는 하루만 신청할 수 있습니다.', 'error'); return; }
+  const date = d.startDate;
+  if(!isValidDate(date)){ toast('휴무 날짜를 선택하세요.', 'error'); return; }
 
   const own = app.leaves.find(function(l){
     return l.employeeId === d.employeeId && (l.status === '대기' || l.status === '승인')
-      && String(l.startDate || '') <= end && d.startDate <= String(l.endDate || '');
+      && String(l.startDate || '') <= date && date <= String(l.endDate || '');
   });
   if(own){
     toast('이미 ' + (own.status === '승인' ? '승인된' : '대기 중인') + ' 휴무와 겹칩니다. (' + leaveRangeText(own) + ')', 'error');
@@ -2550,8 +2515,8 @@ async function handleRequestSubmit(e){
   const res = await mutate('requestLeave', {
     employeeId: d.employeeId,
     type: d.type,
-    startDate: d.startDate,
-    endDate: end,
+    startDate: date,
+    endDate: date,
     reason: (d.reason || '').trim()
   });
   if(res.ok){
@@ -2652,13 +2617,10 @@ async function handleAdminLeaveSubmit(e){
   const errEl = document.getElementById('adminLeaveFormError');
   if(errEl) errEl.textContent = '';
   if(!d.employeeId){ if(errEl) errEl.textContent = '직원을 선택하세요.'; return; }
-  if(!isValidDate(d.startDate) || !isValidDate(d.endDate)){ if(errEl) errEl.textContent = '휴무 날짜를 올바르게 입력하세요.'; return; }
-  if(d.endDate < d.startDate){ if(errEl) errEl.textContent = '종료일은 시작일보다 빠를 수 없습니다.'; return; }
-  if(expandRange(d.startDate, d.endDate).length > 62){ if(errEl) errEl.textContent = '휴무 기간은 최대 62일까지 등록할 수 있습니다.'; return; }
-  if(d.type === '반차' && d.startDate !== d.endDate){ if(errEl) errEl.textContent = '반차는 하루만 등록할 수 있습니다.'; return; }
+  if(!isValidDate(d.startDate)){ if(errEl) errEl.textContent = '휴무 날짜를 올바르게 입력하세요.'; return; }
 
   const res = await mutate('adminAddLeave', {
-    employeeId: d.employeeId, type: d.type, startDate: d.startDate, endDate: d.endDate, reason: reason
+    employeeId: d.employeeId, type: d.type, startDate: d.startDate, endDate: d.startDate, reason: reason
   });
   if(res.ok){
     closeModal();
@@ -2875,27 +2837,12 @@ function handleChange(e){
     }
     if(f === 'type'){
       app.draft.type = el.value;
-      if(app.draft.type === '반차') app.draft.endDate = app.draft.startDate || '';
       updateRequestDynamic();
       return;
     }
-    if(f === 'startDate'){
+    if(f === 'date'){
       app.draft.startDate = el.value;
-      if(!el.value){
-        app.draft.endDate = '';
-      } else if(app.draft.type === '반차'){
-        app.draft.endDate = el.value;
-      } else if(!app.draft.endDate || app.draft.endDate < el.value){
-        app.draft.endDate = el.value;
-      }
-      updateRequestDynamic();
-      return;
-    }
-    if(f === 'endDate'){
       app.draft.endDate = el.value;
-      if(app.draft.startDate && app.draft.endDate && app.draft.endDate < app.draft.startDate){
-        app.draft.endDate = app.draft.startDate;
-      }
       updateRequestDynamic();
       return;
     }
@@ -2904,10 +2851,7 @@ function handleChange(e){
   }
 
   if(el.closest && el.closest('#adminLeaveForm')){
-    if(el.id === 'admLeaveStart') syncAdminLeaveForm('start');
-    else if(el.id === 'admLeaveEnd') syncAdminLeaveForm('end');
-    else if(el.id === 'admLeaveType') syncAdminLeaveForm('type');
-    else if(el.id === 'admLeaveEmp') syncAdminLeaveForm('');
+    if(el.id === 'admLeaveDate' || el.id === 'admLeaveType' || el.id === 'admLeaveEmp') syncAdminLeaveForm();
     return;
   }
 }
